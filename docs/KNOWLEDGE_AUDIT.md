@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.2.0 |
-| Status | Partly applied on 2026-12-16. D-01 to D-06, D-08, D-09, D-11, D-12 and part of D-10 are approved. D-07, D-13, D-14 and governance (D-10) are pending. |
+| Document version | 0.3.0 |
+| Status | Partly applied on 2026-12-16. D-01 to D-09, D-11 to D-14 and part of D-10 are approved. Governance (D-10) is pending. |
 | Last updated | 2026-12-16 |
 | Project phase | Phase 0: Research and Feasibility |
 | Audited set | 15 files, all v0.1.0 Draft, dated 2026-12-16 (KNOWLEDGE_INDEX, PROJECT_OVERVIEW, REQUIREMENTS, FORENSIC_PRINCIPLES, ARCHITECTURE, ROADMAP, RESEARCH_METHODOLOGY, DATA_MODEL, VALIDATION_RULES, TESTING_STRATEGY, SUPPORTED_TOOLS, CONTRIBUTING, RESEARCH_LOG, DECISIONS, CLAUDE) |
@@ -410,7 +410,7 @@ Every changed document would move to v0.2.0 with an updated date. A change-histo
 
 ## 7. Outstanding decisions requiring your approval
 
-**Approved on 2026-12-16:** D-01 (DEC-A-008), D-02 (DEC-A-014), D-03 (DEC-A-009), D-04 (DEC-A-010), D-05 (DEC-A-015), D-06 (DEC-A-016), D-08 (DEC-A-017), D-09 (DEC-A-011), D-10 for the licence and DCO sign-off (DEC-A-012, DEC-A-018), D-11 (DEC-A-019) and D-12 (DEC-A-020). **Pending:** D-07, the governance part of D-10, D-13 and D-14.
+**Approved on 2026-12-16:** D-01 (DEC-A-008), D-02 (DEC-A-014), D-03 (DEC-A-009), D-04 (DEC-A-010), D-05 (DEC-A-015), D-06 (DEC-A-016), D-08 (DEC-A-017), D-09 (DEC-A-011), D-10 for the licence and DCO sign-off (DEC-A-012, DEC-A-018), D-11 (DEC-A-019), D-12 (DEC-A-020), D-07 (DEC-A-022), D-13 (DEC-A-023) and D-14 (DEC-A-024). **Pending:** the governance part of D-10.
 
 | ID | Decision | Recommended option | Findings |
 |---|---|---|---|

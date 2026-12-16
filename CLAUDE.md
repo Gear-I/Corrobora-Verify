@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.2.0 |
+| Document version | 0.3.0 |
 | Status | Draft — for review and approval |
 | Last updated | 2026-12-16 |
 | Project phase | Phase 0: Research and Feasibility |
@@ -12,7 +12,7 @@ These instructions apply to every Claude Code session in this repository. They t
 
 ## 1. Project context
 
-Corrobora Verify is an open-source digital forensic validation and reconciliation framework. It compares forensic tool outputs, independently examines underlying evidence, classifies discrepancies and produces reproducible, evidence-based reports. Initial focus: WhatsApp on Android and iOS.
+Corrobora Verify is an open-source framework that reconciles digital forensic tool reports and explains their differences (DEC-A-026). It compares forensic tool outputs, independently examines underlying evidence, classifies discrepancies and produces reproducible, evidence-based reports. Initial focus: WhatsApp on Android and iOS.
 
 **Current phase: Phase 0 — Research and Feasibility. Do not begin software implementation** unless the maintainer explicitly approves moving to Phase 1.
 
@@ -67,7 +67,8 @@ Follow [FORENSIC_PRINCIPLES.md](docs/FORENSIC_PRINCIPLES.md) in full. Key rules:
 
 Follow [TESTING_STRATEGY.md](docs/TESTING_STRATEGY.md).
 
-- Run Ruff, Mypy and Pytest before reporting work as done, and report the results honestly, including failures.
+- For changes to code or scripts: run Ruff, Mypy and Pytest before reporting work as done, and report the results honestly, including failures. If one is not available, say so (DEC-A-024).
+- For changes to documents or research: follow the checklist in [CONTRIBUTING.md](CONTRIBUTING.md#8-pull-request-requirements).
 - Every new validation rule: positive and negative unit tests.
 - Never change a golden report to make a test pass without explaining why the new output is correct.
 - Test data: synthetic only, labelled as fabricated where applicable.

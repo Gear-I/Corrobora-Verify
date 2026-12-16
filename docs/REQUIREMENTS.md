@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.3.0 |
+| Document version | 0.4.0 |
 | Status | Draft — all requirements **Proposed** unless marked **Mandated** or **Approved** |
 | Last updated | 2026-12-16 |
 | Project phase | Phase 0: Research and Feasibility |
@@ -49,6 +49,7 @@
 | FR-021 | Adapters shall record the tool name, tool version, report file hash and report format version where available. | Must | Proposed |
 | FR-022 | Adapters shall reject report formats or versions they have not been validated against, unless the user explicitly opts in, in which case outputs are marked "unvalidated adapter". | Must | Proposed |
 | FR-023 | A generic CSV/JSON adapter shall allow user-supplied column mappings. | Should | Proposed |
+| FR-024 | Adapters shall record what is known about the code or parsers a tool shares with other tools, with the source of that information, or "unknown". | Must | Approved (DEC-A-027) |
 
 ### 2.4 Normalization
 
@@ -80,6 +81,7 @@
 | FR-054 | Every report shall record the exact validation queries executed. | Must | Mandated (PI) |
 | FR-055 | Every report that uses the *Validated* classification shall include its standard definition ([VALIDATION_RULES.md](VALIDATION_RULES.md#23-meaning-of-validated)). | Must | Approved (DEC-A-015) |
 | FR-056 | Every report that uses a WAL file shall state that its match to the main database was not established. | Must | Approved (DEC-A-021) |
+| FR-057 | Where sources agree, the report shall state whether they are known to share lineage: shared, none found, or unknown. | Must | Approved (DEC-A-027) |
 
 ### 2.7 Interface
 
@@ -102,7 +104,22 @@
 | NFR-007 | Operates fully offline; no network calls during analysis. | Must | Proposed |
 | NFR-008 | Performance targets: TBD after Phase 0 measures realistic database sizes. | Should | Proposed |
 | NFR-009 | Logs are structured, timestamped and contain no evidence content by default. | Should | Proposed |
-| NFR-010 | Public interfaces (plugin and adapter APIs) are versioned using semantic versioning. | Must | Proposed |
+| NFR-010 | Plugin and adapter interfaces are internal until a second schema uses them (DEC-A-028). Once public, they are versioned using semantic versioning. | Must | Internal stage Approved (DEC-A-028); versioning Proposed |
+
+### 3.1 Security requirements
+
+All evidence and tool reports are untrusted input (DEC-A-022). A suspect may control their content. The threat model is still to be written (task T7 in the [Phase 0 report](../research/PHASE_0_REPORT.md#8-proposed-next-tasks)), so this list may grow.
+
+| ID | Requirement | Priority | Status |
+|---|---|---|---|
+| NFR-011 | Evidence files, tool reports, and the names and text inside them are treated as untrusted input. | Must | Approved (DEC-A-022) |
+| NFR-012 | Connections to analysis copies use tested SQLite hardening settings, such as `trusted_schema=OFF` and no extension loading. The report records which settings applied. Which ones Python 3.11+ can set is RQ-012. | Must | Proposed |
+| NFR-013 | Nothing supplied by evidence or a report is executed: no code, macros, scripts or SQL text. Links in them are never followed. | Must | Proposed |
+| NFR-014 | Parsers limit size, nesting and time (values TBD). Reaching a limit is reported as an error or an incomplete result, never passed over silently. | Must | Proposed |
+| NFR-015 | Names taken from evidence or reports cannot make the system write outside the case workspace. | Must | Proposed |
+| NFR-016 | JSON reports keep message text exact. CSV and HTML reports neutralise formulas and markup by a documented rule, and state that rule. | Must | Proposed |
+| NFR-017 | HTML reports contain no scripts, load no external resources and set a restrictive Content Security Policy. | Must | Proposed |
+| NFR-018 | Control characters from evidence are escaped in terminal output and logs. | Should | Proposed |
 
 ## 4. Forensic integrity requirements
 
@@ -159,6 +176,10 @@ The MVP targets milestone **M3** in [ROADMAP.md](ROADMAP.md). MVP-03, MVP-04 and
 | AC-13 | Every report containing a *Validated* result includes the standard definition. | FR-055 |
 | AC-14 | Every report that uses a WAL contains the statement required by FR-056, even when `quick_check` returns `ok`. | FR-056 |
 | AC-15 | Every WAL entry in the manifest says whether the WAL was acquired with its database, and on what basis. Missing information is recorded as "unknown". | FR-007 |
+| AC-16 | Messages seeded with formulas, HTML and scripts are exact in JSON and inert in CSV and HTML. | NFR-016, NFR-017 |
+| AC-17 | Malformed and hostile databases and reports end in a reported result or error, with originals and reference copies unchanged and nothing written outside the workspace. | NFR-011 to NFR-015 |
+| AC-18 | Separate identical messages seeded in the synthetic dataset are not reported as `duplicate`. | DEC-A-023 |
+| AC-19 | Where two tools known to share a parser agree, the report says their lineage is shared. | FR-057 |
 
 ## 7. Out-of-scope functionality
 
@@ -167,6 +188,7 @@ The following are out of scope for the foreseeable future unless a decision in [
 - Acquiring or extracting data from devices (imaging, rooting, jailbreaking, backups).
 - Decrypting encrypted databases or backups, or bypassing access controls.
 - Replacing the parsing and reporting functions of existing forensic tools.
+- Recovering deleted records. Results from recovery tools may be imported (DEC-A-029).
 - Ranking, scoring or certifying forensic tools.
 - Producing legal conclusions or opinions on guilt, intent or authorship.
 - Numerical confidence or probability scores (until an approved methodology exists).

@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.3.1 |
+| Document version | 0.4.0 |
 | Status | Draft — for review and approval |
 | Last updated | 2026-12-16 |
 | Project phase | Phase 0: Research and Feasibility |
@@ -44,7 +44,8 @@ No software has been implemented. Nothing in this set claims that any applicatio
 | 13 | [DECISIONS.md](DECISIONS.md) | Architectural decision records: approved, proposed, rejected, outstanding | Maintainers |
 | 14 | [CLAUDE.md](../CLAUDE.md) | Persistent instructions for Claude Code working in the repository | AI assistants, maintainers |
 | 15 | KNOWLEDGE_INDEX.md | This index | Everyone |
-| 16 | [KNOWLEDGE_AUDIT.md](KNOWLEDGE_AUDIT.md) | Consistency audit of this set, partly applied; some decisions still pending | Maintainers |
+| 16 | [KNOWLEDGE_AUDIT.md](KNOWLEDGE_AUDIT.md) | Consistency audit of this set, partly applied; governance still pending | Maintainers |
+| 17 | [SECURITY.md](../SECURITY.md) | How to report a vulnerability or a data leak | Everyone |
 
 ### Phase 0 research documents
 
@@ -122,4 +123,4 @@ To avoid duplication, each topic has one owning document. Other documents link t
 - Every document carries a version, status and last-updated date in its header table.
 - Versions follow `MAJOR.MINOR.PATCH`: patch for wording, minor for added content, major for changes to approved requirements or decisions.
 - A document moves from **Draft** to **Approved** only by maintainer sign-off, recorded in [DECISIONS.md](DECISIONS.md).
-- TBD: whether this knowledge set lives in the repository's `docs/` folder, a separate documentation site, or both (see DEC-O-004 in [DECISIONS.md](DECISIONS.md)).
+- Knowledge documents live in `docs/` and research documents in `research/` (DEC-A-025 in [DECISIONS.md](DECISIONS.md)).

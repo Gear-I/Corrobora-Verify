@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.2.2 |
+| Document version | 0.3.0 |
 | Status | Draft — **Proposed** architecture; not yet approved. Mandated and approved items are marked and recorded in [DECISIONS.md](DECISIONS.md). |
 | Last updated | 2026-12-16 |
 | Project phase | Phase 0: Research and Feasibility |
@@ -79,6 +79,8 @@ flowchart LR
 | **Reporting** | Render JSON (canonical), CSV and HTML from the result model. | Add conclusions not present in the result model. |
 
 ## 4. Application plugin architecture
+
+The plugin and adapter interfaces are internal until a second schema uses them (DEC-A-028).
 
 ### 4.1 Plugin contract (Proposed)
 
@@ -218,6 +220,7 @@ corrobora-verify/
 ├── LICENSE                         # MIT (DEC-A-012)
 ├── CLAUDE.md
 ├── CONTRIBUTING.md
+├── SECURITY.md
 ├── pyproject.toml
 ├── docs/
 │   ├── KNOWLEDGE_INDEX.md
@@ -231,10 +234,9 @@ corrobora-verify/
 │   ├── VALIDATION_RULES.md
 │   ├── TESTING_STRATEGY.md
 │   ├── SUPPORTED_TOOLS.md
-│   ├── RESEARCH_LOG.md
 │   ├── DECISIONS.md
-│   ├── adr/                        # one file per decision record
-│   └── research/                   # experiment write-ups
+│   └── adr/                        # one file per decision record
+├── research/                       # research log, reports, experiment write-ups
 ├── src/
 │   └── corrobora_verify/
 │       ├── cli/
@@ -270,14 +272,13 @@ corrobora-verify/
     └── PULL_REQUEST_TEMPLATE.md
 ```
 
-Note: in the repository, the knowledge files move under `docs/` and relative links between them still resolve. `CLAUDE.md` and `CONTRIBUTING.md` stay at the root by convention; their links into `docs/` will need updating at that time (TBD, DEC-O-004).
+Note: knowledge files live in `docs/`. `CLAUDE.md`, `CONTRIBUTING.md` and `SECURITY.md` stay at the root by convention; research documents live in `research/` (DEC-A-025).
 
 ## 9. Open architectural questions
 
-Input containers (ZIP, TAR, backups) are out of scope until Phase 4 (DEC-A-017).
+Input containers (ZIP, TAR, backups) are out of scope until Phase 4 (DEC-A-017). Recovery of deleted records is not built; results are imported (DEC-A-029).
 
 - TBD: Case workspace storage format — plain files plus JSON, or a SQLite case database (DEC-O-002).
 - TBD: How SQLite opens an analysis copy (RQ-003). Tested in [EXP-001](../research/experiments/EXP-001_RESULTS.md); it cannot detect a WAL from another database, which is accepted as a documented limit (DEC-A-021).
-- TBD: Whether WAL-frame and free-page recovery is core functionality or a plugin-supplied capability.
 - TBD: Plugin sandboxing — trust model for third-party plugins.
 - TBD: Streaming vs in-memory processing for large databases.

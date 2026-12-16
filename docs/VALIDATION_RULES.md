@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.2.0 |
+| Document version | 0.3.0 |
 | Status | Draft — classification names **Mandated (PI)**; criteria and rules **Proposed** |
 | Last updated | 2026-12-16 |
 | Project phase | Phase 0: Research and Feasibility |
@@ -37,7 +37,7 @@ Every classification includes (FR-044):
 ### 2.2 Guardrails
 
 - *Contradicted by Evidence* requires the interpretation of the evidence (e.g. what a column means) to rest on a **verified finding**. If it rests on a hypothesis, the maximum classification is *Discrepancy Detected*.
-- Agreement among tools without evidence support can never yield *Validated*. It yields at most *Unable to Validate* with an explanation (FIR-008).
+- Agreement among tools without evidence support can never yield *Validated*. It yields at most *Unable to Validate* with an explanation (FIR-008). The explanation states any shared lineage (FR-057).
 - Absence of a record in evidence alone never yields *Contradicted by Evidence* (FIR-010).
 - No numerical confidence scores (DEC-A-007).
 
@@ -104,8 +104,9 @@ Original raw values are always reported next to normalized values.
 | VR-MISS-01 | Record in evidence, absent from tool report. | *Discrepancy Detected*. Candidate causes (hypotheses): tool scope (e.g. excludes deleted/system records), filtering, unsupported version. |
 | VR-MISS-02 | Record in tool report, absent from evidence examined. | *Unable to Validate* unless evidence demonstrates the record could not exist there (requires verified finding), in which case *Contradicted by Evidence*. |
 | VR-MISS-03 | Count mismatch between sources. | `count_mismatch` discrepancy, always broken down into the record-level results that explain it. A count difference is never reported without the breakdown. |
-| VR-DUP-01 | Same source contains two records that match each other at tier 01 or 02, or at tier 03 with identical raw timestamps. *(Under review: AUD-043 recommends calling most of these only possible duplicates. Awaits D-13.)* | `duplicate` discrepancy. Distinguish true duplicates in evidence (e.g. historical versions) from duplicates introduced by a report. |
+| VR-DUP-01 | Same source contains two records with the same source record locator (tier 01), or two records with a verified historical-version relationship. | `duplicate` discrepancy. Distinguish duplicates in evidence from duplicates introduced by a report. |
 | VR-DUP-02 | Record appears both in live content and in a recovery location. | Not a duplicate by default; reported as related records with states shown. |
+| VR-DUP-03 | Same source contains two records that match each other only at tier 02, or at tier 03 with identical raw timestamps (DEC-A-023). | `possible_duplicate` discrepancy, always sent to manual review. They may be separate messages. Never reported or counted as a `duplicate`. |
 
 ## 6. Ambiguous match handling
 
@@ -134,6 +135,7 @@ Template:
 Manual review is **required** when:
 
 - a match is ambiguous (VR-AMB-01) or a pairing is only a candidate (VR-MATCH-04);
+- two records are possible duplicates (VR-DUP-03);
 - a classification of *Contradicted by Evidence* is produced (second-person check recommended; mandatory policy TBD);
 - an adapter marked "unvalidated" contributed to the result;
 - a record state other than Active was assigned using a method not yet verified;
