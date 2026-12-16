@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.1.0 |
+| Document version | 0.2.0 |
 | Status | Draft — for review and approval |
 | Last updated | 2026-12-16 |
 | Project phase | Phase 0: Research and Feasibility |
@@ -51,10 +51,11 @@ Work incrementally: small, reviewable changes.
 Follow [FORENSIC_PRINCIPLES.md](docs/FORENSIC_PRINCIPLES.md) in full. Key rules:
 
 - Never modify original evidence; never open it with write access.
-- Analyse only hash-verified working copies; use SHA-256.
+- Use three tiers: original, reference copy, disposable analysis copy. SQLite opens only analysis copies (DEC-A-008). Use SHA-256.
 - Preserve SQLite sidecar files (`-wal`, `-shm`, `-journal`) and original values.
 - Record source file, table, column, query and record identifier for every finding.
-- Distinguish active, deleted, reconstructed, historical and unknown records.
+- Record where data was found separately from its interpreted state. Recovered data defaults to "Not current (cause unknown)" (DEC-A-010).
+- Match records on identity, then compare times. Time never establishes a match (DEC-A-009).
 - Tool agreement ≠ accuracy. Tool disagreement ≠ one tool wrong. Missing evidence ≠ proof of inaccuracy.
 - Flag ambiguous matches for manual review.
 - Label verified findings and hypotheses distinctly.

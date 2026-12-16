@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.1.1 |
-| Status | Draft — for maintainer review. **No changes have been applied.** |
+| Document version | 0.2.0 |
+| Status | Partly applied on 2026-12-16. D-01 to D-06, D-08, D-09, D-11, D-12 and part of D-10 are approved. D-07, D-13, D-14 and governance (D-10) are pending. |
 | Last updated | 2026-12-16 |
 | Project phase | Phase 0: Research and Feasibility |
 | Audited set | 15 files, all v0.1.0 Draft, dated 2026-12-16 (KNOWLEDGE_INDEX, PROJECT_OVERVIEW, REQUIREMENTS, FORENSIC_PRINCIPLES, ARCHITECTURE, ROADMAP, RESEARCH_METHODOLOGY, DATA_MODEL, VALIDATION_RULES, TESTING_STRATEGY, SUPPORTED_TOOLS, CONTRIBUTING, RESEARCH_LOG, DECISIONS, CLAUDE) |
@@ -388,7 +388,9 @@ Each finding lists the affected documents, the issue and a recommended correctio
 - The "agreement ≠ accuracy" and "disagreement ≠ error" principles appear consistently.
 - All relative links and section anchors resolve.
 
-## 6. Recommended correction plan (not yet applied)
+## 6. Recommended correction plan (partly applied)
+
+Applied: AUD-001, AUD-003, AUD-007, AUD-009, AUD-017, AUD-018, AUD-030, AUD-031, AUD-037 and AUD-038. AUD-023 is settled by limiting the MVP to extracted files. AUD-039 is settled for the licence and sign-off only. AUD-013 is reflected as a proposed rule. Every other finding is still open, including those that need no separate decision, such as AUD-042. The findings below are kept as originally written and describe v0.1.0 of the set.
 
 | Order | Action | Findings | Documents touched |
 |---|---|---|---|
@@ -408,6 +410,8 @@ Every changed document would move to v0.2.0 with an updated date. A change-histo
 
 ## 7. Outstanding decisions requiring your approval
 
+**Approved on 2026-12-16:** D-01 (DEC-A-008), D-02 (DEC-A-014), D-03 (DEC-A-009), D-04 (DEC-A-010), D-05 (DEC-A-015), D-06 (DEC-A-016), D-08 (DEC-A-017), D-09 (DEC-A-011), D-10 for the licence and DCO sign-off (DEC-A-012, DEC-A-018), D-11 (DEC-A-019) and D-12 (DEC-A-020). **Pending:** D-07, the governance part of D-10, D-13 and D-14.
+
 | ID | Decision | Recommended option | Findings |
 |---|---|---|---|
 | D-01 | Adopt three-tier evidence copies (original / never-opened reference / disposable analysis copies) | Approve | AUD-001 |
@@ -425,4 +429,4 @@ Every changed document would move to v0.2.0 with an updated date. A change-histo
 | D-13 | Change VR-DUP-01 so tier 02/03 matches are "possible duplicates" needing review; require stronger evidence for `duplicate` | Approve | AUD-043 |
 | D-14 | Limit Ruff/Mypy/Pytest/CI merge gates to code PRs once CI exists; add a docs/research PR checklist | Approve | AUD-044 |
 
-Once you approve some or all of D-01 to D-14, the corrections in §6 can be applied as v0.2.0 of the knowledge set. Software implementation stays on hold until then.
+Corrections for the pending decisions can be applied once they are approved. Software implementation stays on hold until M0 is met.

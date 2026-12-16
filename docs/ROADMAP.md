@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.1.0 |
+| Document version | 0.2.0 |
 | Status | Draft — **Proposed**; dates intentionally omitted until Phase 0 completes |
 | Last updated | 2026-12-16 |
 | Project phase | Phase 0: Research and Feasibility |
@@ -33,9 +33,10 @@ Each phase ends with a milestone review. A phase does not start until the previo
 | Project knowledge documents | This set. |
 | Literature and tool review | Prior work, overlap with existing projects. |
 | Dataset strategy | How authorized/synthetic WhatsApp datasets will be produced. |
+| Dataset production plan | Owner, equipment and steps (DEC-A-011). Owner TBD. |
 | Schema research plan | Experiments to verify WhatsApp database structures. |
 | Tool report format survey | Documented formats for each candidate tool. |
-| Key decisions | License, workspace format, safe SQLite open procedure. |
+| Key decisions | License (done, DEC-A-012), workspace format, safe SQLite open procedure. |
 
 **Milestone M0 — Feasibility review. Acceptance criteria:**
 
@@ -43,7 +44,8 @@ Each phase ends with a milestone review. A phase does not start until the previo
 - [ ] Literature review logged in [RESEARCH_LOG.md](../research/RESEARCH_LOG.md) with references.
 - [ ] Overlap analysis completed; go/no-go or scope adjustment recorded in [DECISIONS.md](DECISIONS.md).
 - [ ] At least one viable path to an authorized or synthetic WhatsApp dataset documented.
-- [ ] License decision (DEC-O-001) made.
+- [x] License decision made: MIT (DEC-A-012).
+- [ ] Dataset production plan has an owner and equipment list.
 - [ ] Safe read-only SQLite procedure verified experimentally (RQ-003).
 
 ### Phase 1 — Core Foundation
@@ -60,7 +62,7 @@ Scope: case manager, ingestion, hashing, working copies, provenance ledger, sche
 
 ### Phase 2 — First Plugin and Adapters
 
-**Goal:** One WhatsApp plugin for one verified schema variant; first adapters.
+**Goal:** One WhatsApp Android plugin for one verified schema variant; first adapters (DEC-A-011, DEC-A-013).
 
 Dependencies: verified schema findings from Phase 0/1 research; synthetic dataset with ground truth.
 
@@ -68,7 +70,7 @@ Dependencies: verified schema findings from Phase 0/1 research; synthetic datase
 
 - [ ] Plugin extracts records from the synthetic dataset with every ground-truth record accounted for (AC-05).
 - [ ] Generic CSV/JSON adapter working with a documented mapping.
-- [ ] At least one named-tool adapter validated against a pinned tool version on the same dataset.
+- [ ] ALEAPP adapter validated against a pinned tool version on the same dataset.
 - [ ] Each supported schema signature references a verified finding.
 
 ### Phase 3 — MVP Release
@@ -80,13 +82,16 @@ Dependencies: verified schema findings from Phase 0/1 research; synthetic datase
 - [ ] All MVP requirements met.
 - [ ] AC-03 to AC-07 and AC-10 pass.
 - [ ] Validated scope and limitations published.
-- [ ] At least one independent reproduction of results by someone outside the core team.
+- [ ] If no independent reproduction exists yet, the release is marked as a pre-release and says so (DEC-A-019).
 
 ### Phase 4 — Breadth and Hardening
 
-Scope: second WhatsApp platform, more tool adapters, HTML reports, WAL/deleted-record handling (if verified), performance work, community regression contributions.
+Scope: WhatsApp on iOS, ZIP/TAR/backup container input (DEC-A-017), more tool adapters, HTML reports, WAL/deleted-record handling (if verified), performance work, community regression contributions.
 
-**Milestone M4 — Beta. Acceptance criteria:** TBD at M3 review.
+**Milestone M4 — Beta. Acceptance criteria:**
+
+- [ ] At least one independent reproduction of results by someone outside the core team (DEC-A-019).
+- TBD at M3 review: further criteria.
 
 ### Phase 5 — v1.0 and Publication
 
@@ -107,9 +112,10 @@ Candidates: Signal, Telegram, NINJA Workspace and other applications; GUI evalua
 | P0 | Plugin and adapter APIs | 1 |
 | P1 | Deterministic matching + five classifications | 2–3 |
 | P1 | Generic CSV/JSON adapter | 2 |
-| P1 | First WhatsApp plugin | 2 |
+| P1 | First WhatsApp plugin (Android) | 2 |
 | P1 | JSON + CSV reports | 3 |
-| P2 | Named-tool adapters (ALEAPP, iLEAPP, Autopsy, others) | 2–4 |
+| P1 | ALEAPP adapter | 2 |
+| P2 | Other named-tool adapters (iLEAPP, Autopsy, others) | 4 |
 | P2 | HTML reports | 4 |
 | P2 | Deleted / historical record handling | 4 (research-dependent) |
 | P3 | Additional applications | 6 |
@@ -135,7 +141,7 @@ flowchart TD
 | Authorized/synthetic WhatsApp datasets | Plugin, validation, testing | High — generating realistic data requires real devices and app installs; TBD. |
 | Tool availability and licensing | Adapters | Medium — commercial tools may restrict use or redistribution of reports. |
 | Maintainer approvals | Every phase | Low |
-| License decision | Public repository | Low |
+| License decision | Public repository | Resolved (DEC-A-012) |
 
 ## 5. Potential community contributions
 

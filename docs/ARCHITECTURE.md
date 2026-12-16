@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.1.0 |
-| Status | Draft — **Proposed** architecture; not yet approved. Approved items are marked and recorded in [DECISIONS.md](DECISIONS.md). |
+| Document version | 0.2.0 |
+| Status | Draft — **Proposed** architecture; not yet approved. Mandated and approved items are marked and recorded in [DECISIONS.md](DECISIONS.md). |
 | Last updated | 2026-12-16 |
 | Project phase | Phase 0: Research and Feasibility |
 | Related | [REQUIREMENTS.md](REQUIREMENTS.md) · [DATA_MODEL.md](DATA_MODEL.md) · [VALIDATION_RULES.md](VALIDATION_RULES.md) · [SUPPORTED_TOOLS.md](SUPPORTED_TOOLS.md) · [DECISIONS.md](DECISIONS.md) |
@@ -30,7 +30,7 @@ flowchart LR
 
     subgraph Core["Corrobora Verify core"]
         ING[Evidence ingestion<br/>& hashing]
-        WS[(Case workspace<br/>working copies)]
+        WS[(Case workspace<br/>reference + analysis copies)]
         SD[Schema detection]
         NORM[Normalization<br/>incl. timestamps]
         MATCH[Deterministic<br/>record matching]
@@ -67,14 +67,14 @@ flowchart LR
 |---|---|---|
 | **CLI** (Typer, Rich) | Parse commands, load configuration, invoke the pipeline, display progress. | Contain forensic logic. |
 | **Case manager** | Create and open case workspaces; hold the case configuration and manifest. | Write outside the workspace. |
-| **Evidence ingestion** | Register sources, hash originals, create and verify working copies, keep sidecar files together. | Open originals with write access. |
+| **Evidence ingestion** | Register sources, hash originals, create and verify reference copies, create disposable analysis copies, keep sidecar files together (DEC-A-008). | Open originals with write access. Let SQLite open an original or a reference copy. |
 | **Provenance ledger** | Append-only record of every step, input hash, query and output. | Allow edits or deletions of prior entries. |
-| **Schema detection** | Read SQLite catalogues of working copies; compute schema fingerprints; ask plugins for matches. | Guess a plugin when no signature matches. |
-| **Application plugins** | Recognise schema variants; extract records into the normalized model; supply validation queries; assign record states. | Modify working copies; claim unverified schema support. |
+| **Schema detection** | Read SQLite catalogues of analysis copies; compute schema fingerprints; ask plugins for matches. | Guess a plugin when no signature matches. |
+| **Application plugins** | Recognise schema variants; extract records into the normalized model; supply validation queries; record recovery locations; assign record states. | Open files directly; claim unverified schema support. |
 | **Tool adapters** | Parse a tool's report into the normalized model; record tool and format version. | Silently accept unvalidated formats. |
 | **Normalization** | Convert timestamps and identifiers to canonical forms while keeping originals. | Discard raw values. |
 | **Matching engine** | Pair records across sources using deterministic rules; detect ambiguity. | Resolve ambiguity by arbitrary choice. |
-| **Independent validation** | Execute plugin-supplied, read-only queries against working copies; capture results and query text. | Rely on any tool report. |
+| **Independent validation** | Execute plugin-supplied, read-only queries against analysis copies; capture results and query text. | Rely on any tool report. |
 | **Classification engine** | Apply [VALIDATION_RULES.md](VALIDATION_RULES.md) to produce classifications with evidence, explanation and limitations. | Emit numerical confidence scores. |
 | **Reporting** | Render JSON (canonical), CSV and HTML from the result model. | Add conclusions not present in the result model. |
 
@@ -173,8 +173,9 @@ sequenceDiagram
     Examiner->>CLI: case create / ingest
     CLI->>Ingest: register sources
     Ingest->>Ingest: SHA-256 originals
-    Ingest->>WS: create working copies
-    Ingest->>WS: verify copy hashes
+    Ingest->>WS: create reference copies
+    Ingest->>WS: verify reference hashes
+    Ingest->>WS: create and verify analysis copies
     Examiner->>CLI: import tool reports
     CLI->>Adapter: parse reports
     Adapter-->>Match: normalized tool records
@@ -186,7 +187,7 @@ sequenceDiagram
     Val->>WS: execute read-only queries
     Val-->>Cls: query results + query text
     Cls-->>Rep: classifications with evidence
-    Rep->>WS: re-verify hashes
+    Rep->>WS: re-verify reference hashes, log analysis-copy changes
     Rep-->>Examiner: JSON / CSV / HTML
 ```
 
@@ -194,15 +195,15 @@ sequenceDiagram
 
 | Concern | Choice | Status |
 |---|---|---|
-| Language | Python 3.11+ | Approved (PI) |
-| Data models / validation | Pydantic (v2 assumed; TBD) | Approved (PI) |
-| CLI | Typer | Approved (PI) |
-| Terminal output | Rich | Approved (PI) |
-| Database access | `sqlite3` (standard library) | Approved (PI) |
-| Testing | Pytest | Approved (PI) |
-| Lint / format | Ruff | Approved (PI) |
-| Type checking | Mypy | Approved (PI) |
-| CI | GitHub Actions (Windows + Linux matrix) | Approved (PI) |
+| Language | Python 3.11+ | Mandated (PI) |
+| Data models / validation | Pydantic (v2 assumed; TBD) | Mandated (PI) |
+| CLI | Typer | Mandated (PI) |
+| Terminal output | Rich | Mandated (PI) |
+| Database access | `sqlite3` (standard library) | Mandated (PI) |
+| Testing | Pytest | Mandated (PI) |
+| Lint / format | Ruff | Mandated (PI) |
+| Type checking | Mypy | Mandated (PI) |
+| CI | GitHub Actions (Windows + Linux matrix) | Mandated (PI) |
 | HTML report templating | TBD (e.g. Jinja2 — license review required) | Proposed |
 | Packaging / build backend | TBD | Outstanding (DEC-O-003) |
 | JSON Schema publication | Generated from Pydantic models | Proposed |
@@ -214,7 +215,7 @@ Every dependency must pass license and maintenance review before adoption (NFR-0
 ```text
 corrobora-verify/
 ├── README.md
-├── LICENSE                         # TBD (DEC-O-001)
+├── LICENSE                         # MIT (DEC-A-012)
 ├── CLAUDE.md
 ├── CONTRIBUTING.md
 ├── pyproject.toml
@@ -273,8 +274,10 @@ Note: in the repository, the knowledge files move under `docs/` and relative lin
 
 ## 9. Open architectural questions
 
+Input containers (ZIP, TAR, backups) are out of scope until Phase 4 (DEC-A-017).
+
 - TBD: Case workspace storage format — plain files plus JSON, or a SQLite case database (DEC-O-002).
-- TBD: Safe read-only SQLite open procedure that leaves WAL/SHM untouched (RQ-003).
+- TBD: How SQLite opens an analysis copy (RQ-003). Protocol drafted as [EXP-001](../research/experiments/EXP-001_PROTOCOL.md), not yet run.
 - TBD: Whether WAL-frame and free-page recovery is core functionality or a plugin-supplied capability.
 - TBD: Plugin sandboxing — trust model for third-party plugins.
 - TBD: Streaming vs in-memory processing for large databases.

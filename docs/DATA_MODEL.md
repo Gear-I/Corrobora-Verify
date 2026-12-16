@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.1.0 |
+| Document version | 0.2.0 |
 | Status | Draft — **Proposed** normalized models; field names may change |
 | Last updated | 2026-12-16 |
 | Project phase | Phase 0: Research and Feasibility |
@@ -14,7 +14,7 @@ This document defines the **application-independent, normalized** models Corrobo
 
 All JSON examples are **synthetic** and illustrative. Identifiers, hashes and content are invented and do not reflect any real application's storage format.
 
-Models will be implemented as Pydantic classes (Approved, PI). Types below use Python notation.
+Models will be implemented as Pydantic classes (Mandated, PI). Types below use Python notation.
 
 ## 2. Design principles
 
@@ -33,8 +33,10 @@ The base type for every extracted or imported record.
 | `artifact_id` | `str` | Deterministic ID (derivation rule TBD; e.g. hash of source + record locator). |
 | `artifact_type` | `Literal["message","conversation","attachment","participant","call","system_event","other"]` | Normalized type. Additional types via plugins. |
 | `source` | `SourceRef` | Evidence or tool report that produced this record. |
-| `record_state` | `Literal["active","deleted","reconstructed","historical","unknown"]` | See [FORENSIC_PRINCIPLES.md](FORENSIC_PRINCIPLES.md#31-record-states). |
-| `record_state_basis` | `str \| None` | How the state was determined. |
+| `recovery_location` | `Literal["live_table","wal_frame","free_page","page_unused_space","journal","other","unknown"]` | Where the data was found. An observation. |
+| `record_state` | `Literal["active","not_current","deleted","reconstructed","historical","unknown"]` | What the location is taken to mean. Recovered data defaults to `not_current`. See [FORENSIC_PRINCIPLES.md](FORENSIC_PRINCIPLES.md#31-record-states). |
+| `record_state_basis` | `str \| None` | How the state was determined. `deleted` requires a verified finding ID. |
+| `wal_dependent` | `bool \| None` | True if the live record is visible only when the WAL is read. `null` if not determined. |
 | `provenance` | `list[ProvenanceRef]` | One or more provenance entries. |
 | `raw` | `dict[str, Any]` | Original field names and values, unmodified. |
 | `extensions` | `dict[str, dict[str, Any]]` | Namespaced plugin-specific fields, e.g. `{"whatsapp": {...}}`. |
@@ -128,7 +130,8 @@ Note: commonly cited encodings for WhatsApp data (for example Unix epoch millise
 | `fs_times` | `{created, modified, accessed, changed}` each `datetime \| None` with `basis` |
 | `role` | `Literal["primary_db","wal","shm","journal","media","tool_report","other"]` |
 | `related_to` | `str \| None` (e.g. WAL → main DB) |
-| `working_copy` | `{path, sha256, verified_at, verified: bool}` |
+| `reference_copy` | `{path, sha256, verified_at, verified: bool}` |
+| `analysis_copies` | `list[{copy_id, path, sha256_before, sha256_after, open_mode, changes: list[str]}]` |
 | `acquisition_notes` | `str \| None` |
 
 ### 7.2 ProvenanceRef
@@ -144,7 +147,7 @@ Note: commonly cited encodings for WhatsApp data (for example Unix epoch millise
 
 ### 7.3 Executed query record
 
-`{ query_id, plugin_id, plugin_version, sql_text, parameters, evidence_id, working_copy_sha256, executed_at, row_count, result_sha256 }`.
+`{ query_id, plugin_id, plugin_version, sql_text, parameters, evidence_id, analysis_copy_id, open_mode, sqlite_version, executed_at, row_count, result_sha256 }`.
 
 ## 8. Discrepancy model
 
@@ -176,6 +179,8 @@ Note: commonly cited encodings for WhatsApp data (for example Unix epoch millise
 
 No confidence score field exists by design (DEC-A-007).
 
+A report containing a `Validated` result also carries the standard definition from [VALIDATION_RULES.md](VALIDATION_RULES.md#23-meaning-of-validated) (FR-055).
+
 ## 10. Illustrative JSON examples (synthetic)
 
 ### 10.1 Message artifact from evidence
@@ -190,8 +195,10 @@ No confidence score field exists by design (DEC-A-007).
     "producer": "example-app-plugin",
     "producer_version": "0.0.0-example"
   },
+  "recovery_location": "live_table",
   "record_state": "active",
-  "record_state_basis": "Read from live table content of verified working copy",
+  "record_state_basis": "Read from live table content of an analysis copy",
+  "wal_dependent": false,
   "provenance": [
     {
       "evidence_id": "ev-0001",
@@ -236,13 +243,13 @@ The table name `example_messages` and its columns are deliberately fictitious.
     {"evidence_id": "ev-0001", "location": {"table": "example_messages", "rowid": 42}, "query_id": "q-0003", "extraction_method": "sql_query", "derived_from": [], "ledger_entry": "000118"},
     {"evidence_id": "rep-0002", "location": {"row": 17, "field": "Timestamp"}, "query_id": null, "extraction_method": "report_parse", "derived_from": [], "ledger_entry": "000131"}
   ],
-  "explanation": "Records matched on conversation, direction and content hash. The tool report time differs from the evidence-derived UTC time by exactly +3600 seconds.",
+  "explanation": "Records matched on conversation, direction, sender and content hash, with one candidate on each side. The tool report time differs from the evidence-derived UTC time by exactly +3600 seconds.",
   "limitations": [
     "The tool report does not state the time zone of its displayed timestamps.",
     "A whole-hour offset is consistent with, but does not prove, a time zone display difference."
   ],
   "discrepancies": ["dis-0007"],
-  "rule_ids": ["VR-MATCH-01", "VR-TIME-02"],
+  "rule_ids": ["VR-MATCH-03", "VR-TIME-02"],
   "manual_review": {"required": true, "reason": "Cause of offset is a hypothesis", "status": "pending", "reviewer_notes": null},
   "finding_status": "hypothesis"
 }

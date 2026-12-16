@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.1.0 |
+| Document version | 0.2.0 |
 | Status | Draft — **Proposed** |
 | Last updated | 2026-12-16 |
 | Project phase | Phase 0: Research and Feasibility |
@@ -20,7 +20,7 @@
 
 ### 2.1 Unit testing
 
-- Framework: Pytest (Approved, PI).
+- Framework: Pytest (Mandated, PI).
 - Scope: pure functions — hashing, timestamp conversion, identifier normalization, matching tiers, classification rules, report rendering.
 - Every `VR-` rule in [VALIDATION_RULES.md](VALIDATION_RULES.md) has at least one positive and one negative unit test.
 - Timestamp converters tested at boundaries: epoch zero, negative values, leap years, DST transitions, precision limits.
@@ -65,13 +65,15 @@ The corpus is a versioned collection of datasets with ground truth.
 - Deleted messages (deleted at different times relative to database checkpoints — research-dependent).
 - Edited messages, if the application supports it.
 - Multiple time zones and DST transitions on the device.
+- A seeded one-hour offset in a tool report (AC-11).
 - Seeded ambiguous cases (e.g. identical messages sent within the same second).
 - Unicode edge cases (emoji, RTL text, combining characters).
 
 ### 4.2 Identifier conventions
 
 - Fictional names only.
-- Phone numbers: TBD — use ranges reserved for fictional or testing use where they exist; document the choice in the datasheet.
+- Phone numbers (DEC-A-016): fabricated data uses ranges reserved for fictional or testing use. Scripted real-app data may use numbers the project controls, recorded in the datasheet.
+- Before the first dataset is published, decide whether identifiers must be replaced (DEC-O-010). Replacing them changes file hashes, so the result is a separate derived dataset.
 - Large binary datasets: storage location TBD (Git LFS, release assets or external archive — license and size review needed).
 
 ## 5. Ground-truth validation
@@ -96,8 +98,10 @@ Discrepancies between the framework and ground truth are framework defects or gr
 |---|---|
 | Hash originals before and after a full run | Unchanged (AC-01). |
 | Make original files read-only at OS level, then run | Run succeeds; no write attempts. |
-| Tamper with a working copy mid-run | Run stops with an integrity error (AC-02). |
-| Database with WAL and SHM sidecars | Originals' sidecars unchanged; working-copy sidecar handling logged. |
+| Tamper with a reference copy mid-run | Run stops with an integrity error (AC-02). |
+| Analysis copy changes during a run | Change logged; run continues (AC-12). |
+| SQLite asked to open an original or reference copy | Refused. |
+| Database with WAL and SHM sidecars | Original and reference sidecars unchanged; analysis-copy changes logged. |
 | File system timestamp check on originals | Modification times unchanged. Access-time behaviour depends on OS/mount settings — recorded, not asserted (TBD). |
 | Static check | No code path opens evidence paths with write modes (lint rule or test, implementation TBD). |
 
@@ -112,7 +116,7 @@ Discrepancies between the framework and ground truth are framework defects or gr
 - Publish corpus datasets and golden reports (where licensing allows) so others can reproduce results.
 - Invite examiners to run Corrobora Verify on their own authorized datasets and submit **findings, not data**, via a validation report issue template (TBD).
 - Track independent reproductions in [RESEARCH_LOG.md](../research/RESEARCH_LOG.md).
-- Milestone M3 requires at least one independent reproduction (see [ROADMAP.md](ROADMAP.md)).
+- Milestone M4 requires at least one independent reproduction (DEC-A-019; see [ROADMAP.md](ROADMAP.md)). An M3 release without one is a pre-release.
 
 ## 10. CI quality gates
 

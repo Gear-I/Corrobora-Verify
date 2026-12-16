@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.1.0 |
+| Document version | 0.2.0 |
 | Status | Draft — **Proposed** contribution process |
 | Last updated | 2026-12-16 |
 | Project phase | Phase 0: Research and Feasibility |
@@ -16,7 +16,19 @@ Thank you for your interest. Corrobora Verify welcomes contributors at every lev
 2. Check [ROADMAP.md](docs/ROADMAP.md) for the current phase. **During Phase 0, the most valuable contributions are research, peer review of these documents, tool-format knowledge, and dataset planning.** Product code is not being accepted until Phase 1 begins.
 3. Look for open issues; comment before starting larger work so effort is not duplicated.
 
-TBD: Code of conduct (proposal: adopt a widely used community code of conduct), communication channels, governance and licensing (DEC-O-001). Contributions cannot be accepted until a license is chosen.
+The project is licensed under MIT (DEC-A-012 in [DECISIONS.md](docs/DECISIONS.md)).
+
+### Signing off your work
+
+Every commit in a contribution needs a sign-off line (DEC-A-018). It certifies that you have the right to submit the work under the project's licence, as set out in the [Developer Certificate of Origin 1.1](https://developercertificate.org/). Git adds the line for you:
+
+```bash
+git commit -s
+```
+
+The line contains your name and email address, and both become public. You can use an email alias. Only you can sign off your own work.
+
+TBD: Code of conduct (proposal: adopt a widely used community code of conduct), communication channels and governance (DEC-O-007).
 
 ## 2. Ways to contribute
 
@@ -79,6 +91,7 @@ Do not install software on shared or evidence-handling machines without the owne
 
 Each PR must:
 
+- [ ] Have a `Signed-off-by` line on every commit (DEC-A-018).
 - [ ] Reference an issue.
 - [ ] Describe the change, assumptions and limitations.
 - [ ] Identify affected components.

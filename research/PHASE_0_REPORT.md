@@ -1,0 +1,167 @@
+# Phase 0 Report
+
+| Field | Value |
+|---|---|
+| Document version | 0.4.0 |
+| Status | Draft — for review and approval |
+| Last updated | 2026-12-16 |
+| Project phase | Phase 0: Research and Feasibility |
+| Related | [KNOWLEDGE_INDEX.md](../docs/KNOWLEDGE_INDEX.md) · [ROADMAP.md](../docs/ROADMAP.md) · [DECISIONS.md](../docs/DECISIONS.md) |
+
+## 1. Recommendation
+
+**Revise, then proceed.** The idea addresses a real gap, but the scope should be narrower than the current documents describe.
+
+Corrobora Verify should be a **reconciliation and explanation layer** that sits on top of existing tools. It should not become another parser, recovery tool or general tool-testing framework. Two conditions should be met before any code is written:
+
+1. **A manual pilot** on one public image shows that record-level comparison works and reveals differences worth explaining.
+2. **Examiners confirm** that they would use the result.
+
+If either fails, the fallback is still useful: a public set of regression cases and contributions to existing tools.
+
+## 2. Basis
+
+| Done | Not done |
+|---|---|
+| Read literature, guidance and specifications | Systematic review |
+| Read tool documentation and source code at recorded commits | Ran any forensic tool |
+| Collected reported WhatsApp structures | Examined any WhatsApp database |
+| One exploratory check on a fabricated SQLite database | Formal experiment EXP-001, or any test on Linux |
+| Reviewed open-source licences | Legal review; commercial licence agreements |
+
+There are still **no verified findings**. In validation terms this is document and code review only.
+
+## 3. Main conclusions
+
+| # | Conclusion | Confidence basis |
+|---|---|---|
+| 1 | No open project found reconciles several tools' mobile messaging reports record by record and explains the differences. | Scoping search; absence is not proof |
+| 2 | The concept is not new. DEX proposed comparable examinations in 2009, and [ADARE](https://arxiv.org/abs/2605.28476) lists cross-tool normalization and diffing as future work. | Abstract; paper read |
+| 3 | Agreement between tools can be misleading. Autopsy and Crush can both run LEAPP-derived code. | Source and documentation |
+| 4 | ALEAPP and iLEAPP do not export WhatsApp message identifiers, which limits exact matching. | Source code |
+| 5 | Common ways of opening SQLite either alter sidecar files or ignore the WAL. | Documentation and preliminary check |
+| 6 | Existing source code already documents real causes of difference, such as messages dropped by a join to contacts. | Source code |
+| 7 | Public images make schema research possible now. Realistic data with message-level ground truth is still missing. | Published lists |
+| 8 | Evidence that examiners want this particular solution is weak. | None collected |
+
+Details: [gap analysis](feasibility/RESEARCH_GAP_ANALYSIS.md), [technical feasibility](feasibility/TECHNICAL_FEASIBILITY.md), [tools](tools/EXISTING_TOOLS_ANALYSIS.md), [literature](literature/LITERATURE_REVIEW.md).
+
+## 4. Proposed revisions
+
+| Topic | Current | Proposed | Related |
+|---|---|---|---|
+| Purpose | Validation and reconciliation framework | Reconcile reports and explain differences | PROJECT_OVERVIEW |
+| First platform | Undecided | Android | DEC-O-005 |
+| First tools | Several | ALEAPP (LAVA output) plus one tool that keeps message ids | SUPPORTED_TOOLS |
+| Record states | Includes deleted | Active and WAL-resident; everything else "unknown" | D-04, D-09 |
+| Evidence copies | Working copy | Original, reference copy, disposable analysis copy | D-01 |
+| Matching | Time is part of the key | Time is supporting evidence only | D-03 |
+| Corroboration | Number of agreeing tools | Agreement plus recorded lineage | New |
+| Plugin API | Public from Phase 1 | Internal until a second schema uses it | DEC-P-001, DEC-P-002 |
+| Deleted-record recovery | Phase 4 feature | Import from tools such as FQLite; do not build | ROADMAP |
+
+**Approved on 2026-12-16:** first platform (DEC-A-013), record states (DEC-A-010, DEC-A-011), evidence copies (DEC-A-008) and matching (DEC-A-009). ALEAPP is approved as the named tool. The other rows, including the overall change of purpose, are still proposals.
+
+## 5. Consistency of the project documents
+
+The [knowledge audit](../docs/KNOWLEDGE_AUDIT.md) lists 44 issues, 3 of them critical. D-07, D-13, D-14 and the governance part of D-10 are still pending; the other decisions were approved and applied on 2026-12-16. Further points found:
+
+| # | Issue | Suggested fix |
+|---|---|---|
+| 1 | The repository has an MIT licence, but DEC-O-001 and CONTRIBUTING say none is chosen. | Fixed: MIT confirmed (DEC-A-012). |
+| 2 | Local documents were in `Corrobora-Verify-Project-Knowledge/`, while plans refer to `docs/` and `research/`. | Fixed: PR #1 set up `docs/`, and this work now follows it. DEC-O-004 can be closed. |
+| 3 | Every document is still a draft. | Maintainer approval. |
+| 4 | The phase is called "Phase 0B" in the request, but ROADMAP defines only Phase 0. | Define or drop the sub-phase. |
+| 5 | ARCHITECTURE places experiments in `docs/research/`; this work is in `research/`. | Choose one. |
+| 6 | KNOWLEDGE_AUDIT was missing from the index. | Added in index v0.2.0. |
+
+## 6. M0 status
+
+| Criterion | Status |
+|---|---|
+| Knowledge documents approved | Not met; maintainer decision |
+| Literature review logged | Met as a scoping review; three close sources still to read |
+| Overlap analysis and go/no-go recorded | Analysis done; go/no-go not yet recorded |
+| Viable dataset path documented | Met for schema research; image terms unconfirmed |
+| Licence decision | Met (DEC-A-012) |
+| Dataset production plan | Not met; no owner or equipment list |
+| Safe read-only SQLite procedure verified | Not met; [EXP-001 protocol](experiments/EXP-001_PROTOCOL.md) approved, not run |
+
+**M0 is not complete, so Phase 1 should not start.**
+
+## 7. Community contributions
+
+1. Propose message identifiers for LEAPP WhatsApp reports.
+2. Publish small fabricated databases that each reproduce one cause of difference.
+3. Contact the ADARE and Puma authors about shared work on mobile data.
+4. Ask the authors of the schema-drift study to publish the WhatsApp schemas; their repository currently holds only a README.
+
+Nothing has been sent to anyone.
+
+## 8. Proposed next tasks
+
+None may start without maintainer approval.
+
+### T1 — Settle the open decisions
+D-01 to D-14, DEC-O-001, DEC-O-004, DEC-O-005 and the revisions in section 4.
+
+*Partly done. Still open: D-07, D-10 (governance), D-13, D-14, DEC-O-004, and the remaining rows in section 4.*
+- [ ] Each has a recorded outcome, date and decider in DECISIONS.
+- [ ] Knowledge set updated accordingly, with no contradiction left on licence, matching or evidence copies.
+
+### T2 — Run EXP-001, safe SQLite access
+*[Protocol](experiments/EXP-001_PROTOCOL.md) approved and scripts written. Running them needs approval.*
+- [ ] Written protocol exists before the run.
+- [ ] Fabricated databases cover: WAL with and without `-shm`, rollback journal, empty WAL, damaged WAL, read-only folder, path with spaces.
+- [ ] Run on Windows and Linux, at least three times each, with Python and SQLite versions recorded.
+- [ ] Reference copies have identical SHA-256 values before and after every run.
+- [ ] WAL-only rows and WAL deletions are reported correctly, and failures are listed.
+- [ ] One other person repeats it before it becomes a verified finding.
+
+### T3 — Prepare one public Android image
+- [ ] Terms confirmed and recorded.
+- [ ] Published MD5 matched, and SHA-256 recorded on receipt.
+- [ ] Image stored outside the repository, read-only.
+- [ ] Schema inventory contains structure and counts only, with no message content.
+
+### T4 — Manual pilot comparison
+Run pinned versions of ALEAPP and one tool that keeps message ids on the same copy from T3. Depends on T2 and T3.
+- [ ] At least 100 messages compared by hand, or every message if there are fewer.
+- [ ] Every record in either report is matched, ambiguous or unmatched; totals add up.
+- [ ] Rate of ambiguous matches reported, with and without identifiers.
+- [ ] Each difference has a cause backed by a check, or is marked "unknown".
+- [ ] Result states plainly whether the project's core idea worked.
+
+### T5 — Practitioner survey
+- [ ] No more than ten questions, with no case details requested.
+- [ ] Maintainer approves text and channel before it is posted.
+- [ ] Target of 15 responses; result reported even if unfavourable.
+
+### T6 — Finish the close reading
+- [ ] RVEF, the Chae protocol, Argus and the full DEX paper read, or recorded as unobtainable.
+- [ ] Gap analysis updated if any of them covers the same ground.
+
+### T7 — Threat model and legal questions
+- [ ] Threat model covers hostile databases, reports, paths and HTML output.
+- [ ] Legal question on scripted WhatsApp use written down and sent to an adviser, or class B data postponed.
+
+**Suggested order:** T1 and T2 first; T3, T5, T6 and T7 alongside; T4 last. T4 and T5 together decide go or no-go.
+
+Running the experiment scripts in T2, installing the tools for T4 in an isolated environment and downloading an image for T3 each need approval.
+
+## 9. Limitations
+
+- Searches were in English and partly blocked; see [sources not accessed](literature/LITERATURE_REVIEW.md#8-sources-not-accessed-or-not-fully-read).
+- Reading source code shows intent, not behaviour. Tool behaviour must be confirmed by running the tools.
+- Several repositories changed on the day they were read. Findings apply to the recorded commits.
+- Image row counts come from the LEAPP projects, not from independent ground truth.
+- The community discussion that prompted the project was not located.
+
+## 10. Change history
+
+| Date | Change |
+|---|---|
+| 2026-12-16 | Initial report. |
+| 2026-12-16 | v0.2.0: recorded approved decisions and the EXP-001 draft. |
+| 2026-12-16 | v0.3.0: EXP-001 protocol approved and scripts written. |
+| 2026-12-16 | v0.4.0: updated decision status and file locations. |
