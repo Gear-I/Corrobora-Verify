@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.2.0 |
+| Document version | 0.3.0 |
 | Status | Draft — for review and approval |
 | Last updated | 2026-12-16 |
 | Project phase | Phase 0: Research and Feasibility |
@@ -18,7 +18,7 @@ Corrobora Verify is a proposed open-source framework to make that work systemati
 
 ## 2. Mission
 
-To help digital forensic examiners understand and explain differences between forensic tool outputs by independently examining the underlying evidence and producing reproducible, evidence-based reports.
+To reconcile forensic tool reports and help digital forensic examiners understand and explain their differences (DEC-A-026), by independently examining the underlying evidence and producing reproducible, evidence-based reports.
 
 Corrobora Verify **complements** existing forensic tools. It does not replace them, rank them, or certify them.
 

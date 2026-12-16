@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.2.0 |
+| Document version | 0.3.0 |
 | Status | Draft — **Proposed**; dates intentionally omitted until Phase 0 completes |
 | Last updated | 2026-12-16 |
 | Project phase | Phase 0: Research and Feasibility |
@@ -52,13 +52,13 @@ Each phase ends with a milestone review. A phase does not start until the previo
 
 **Goal:** Application-independent core with integrity guarantees.
 
-Scope: case manager, ingestion, hashing, working copies, provenance ledger, schema fingerprinting, base Pydantic models, plugin and adapter APIs (no real plugins), CI.
+Scope: case manager, ingestion, hashing, working copies, provenance ledger, schema fingerprinting, base Pydantic models, internal plugin and adapter interfaces (DEC-A-028; no real plugins), CI.
 
 **Milestone M1 — Core alpha. Acceptance criteria:**
 
 - [ ] AC-01, AC-02, AC-08 and AC-09 in [REQUIREMENTS.md](REQUIREMENTS.md#6-acceptance-criteria) pass.
 - [ ] Integrity test suite ([TESTING_STRATEGY.md](TESTING_STRATEGY.md#7-evidence-integrity-testing)) passes on Windows and Linux.
-- [ ] Plugin and adapter API documented with a toy example plugin on a toy (non-WhatsApp) schema.
+- [ ] Internal plugin and adapter interface documented with a toy example plugin on a toy (non-WhatsApp) schema.
 
 ### Phase 2 — First Plugin and Adapters
 
@@ -86,7 +86,7 @@ Dependencies: verified schema findings from Phase 0/1 research; synthetic datase
 
 ### Phase 4 — Breadth and Hardening
 
-Scope: WhatsApp on iOS, ZIP/TAR/backup container input (DEC-A-017), more tool adapters, HTML reports, WAL/deleted-record handling (if verified), performance work, community regression contributions.
+Scope: WhatsApp on iOS, ZIP/TAR/backup container input (DEC-A-017), more tool adapters, HTML reports, import of results from recovery tools (DEC-A-029), performance work, community regression contributions.
 
 **Milestone M4 — Beta. Acceptance criteria:**
 
@@ -109,7 +109,7 @@ Candidates: Signal, Telegram, NINJA Workspace and other applications; GUI evalua
 |---|---|---|
 | P0 | Evidence integrity (hashing, working copies, verification) | 1 |
 | P0 | Provenance ledger | 1 |
-| P0 | Plugin and adapter APIs | 1 |
+| P0 | Plugin and adapter interfaces (internal, DEC-A-028) | 1 |
 | P1 | Deterministic matching + five classifications | 2–3 |
 | P1 | Generic CSV/JSON adapter | 2 |
 | P1 | First WhatsApp plugin (Android) | 2 |
@@ -117,7 +117,7 @@ Candidates: Signal, Telegram, NINJA Workspace and other applications; GUI evalua
 | P1 | ALEAPP adapter | 2 |
 | P2 | Other named-tool adapters (iLEAPP, Autopsy, others) | 4 |
 | P2 | HTML reports | 4 |
-| P2 | Deleted / historical record handling | 4 (research-dependent) |
+| P2 | Import of results from recovery tools (DEC-A-029) | 4 (research-dependent) |
 | P3 | Additional applications | 6 |
 | P3 | GUI | 6 (after CLI v1.0) |
 

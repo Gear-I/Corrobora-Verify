@@ -1,6 +1,6 @@
 # Corrobora Verify
 
-An open-source digital forensic validation and reconciliation framework. It is designed to independently examine underlying evidence, compare forensic tool outputs, identify discrepancies, and provide reproducible, evidence-based explanations.
+An open-source framework that reconciles digital forensic tool reports and explains their differences. It is designed to compare the reports, independently examine the underlying evidence, classify discrepancies and provide reproducible, evidence-based explanations.
 
 The initial focus is WhatsApp artifacts on Android and iOS. The architecture is modular so that support for more applications, forensic artifacts and forensic tools can be added later.
 
@@ -36,6 +36,7 @@ Start with the [Knowledge Index](docs/KNOWLEDGE_INDEX.md).
 | [Research Log](research/RESEARCH_LOG.md) | Research questions, hypotheses, findings |
 | [Phase 0 Report](research/PHASE_0_REPORT.md) | Feasibility research, recommendation and next tasks |
 | [Contributing](CONTRIBUTING.md) | How to contribute |
+| [Security](SECURITY.md) | How to report a vulnerability or a data leak |
 
 ## Contributing
 

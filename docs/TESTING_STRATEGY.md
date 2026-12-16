@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.3.0 |
+| Document version | 0.4.0 |
 | Status | Draft — **Proposed** |
 | Last updated | 2026-12-16 |
 | Project phase | Phase 0: Research and Feasibility |
@@ -66,7 +66,8 @@ The corpus is a versioned collection of datasets with ground truth.
 - Edited messages, if the application supports it.
 - Multiple time zones and DST transitions on the device.
 - A seeded one-hour offset in a tool report (AC-11).
-- Seeded ambiguous cases (e.g. identical messages sent within the same second).
+- Seeded ambiguous cases (e.g. identical messages sent within the same second). These must not be reported as `duplicate` (AC-18).
+- Hostile content: formulas, HTML, scripts and control characters in message text and file names (AC-16).
 - Unicode edge cases (emoji, RTL text, combining characters).
 
 ### 4.2 Identifier conventions
@@ -106,6 +107,16 @@ Discrepancies between the framework and ground truth are framework defects or gr
 | File system timestamp check on originals | Modification times unchanged. Access-time behaviour depends on OS/mount settings — recorded, not asserted (TBD). |
 | Static check | No code path opens evidence paths with write modes (lint rule or test, implementation TBD). |
 
+### 7.1 Hostile input testing
+
+Evidence and tool reports are untrusted (DEC-A-022).
+
+- Crafted SQLite files: malformed pages, oversized values, and unexpected views and triggers (AC-17).
+- Crafted reports: malformed, deeply nested and very large JSON and CSV files, and path traversal in names.
+- Parser fuzzing, with every crash kept as a regression case. Fuzzing tool: TBD, subject to dependency review.
+
+All test files are fabricated.
+
 ## 8. Cross-platform compatibility
 
 - GitHub Actions matrix: Windows and Ubuntu (latest), Python 3.11 and the newest supported Python. macOS: TBD.
@@ -121,4 +132,6 @@ Discrepancies between the framework and ground truth are framework defects or gr
 
 ## 10. CI quality gates
 
-A pull request merges only if: Ruff passes, Mypy passes, all Pytest suites pass on all matrix platforms, golden-report changes are justified and reviewed, and documentation is updated where behaviour changes.
+These gates apply to pull requests that change code, once CI exists (DEC-A-024). Documentation and research pull requests follow the checklist in [CONTRIBUTING.md](../CONTRIBUTING.md#8-pull-request-requirements).
+
+A code pull request merges only if: Ruff passes, Mypy passes, all Pytest suites pass on all matrix platforms, golden-report changes are justified and reviewed, and documentation is updated where behaviour changes.

@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.3.0 |
+| Document version | 0.4.0 |
 | Status | Active — living document |
 | Last updated | 2026-12-16 |
 | Project phase | Phase 0: Research and Feasibility |
@@ -164,15 +164,65 @@ Until the numbering question in AUD-010 is settled, newly approved decisions tak
 - Revisit if: a tested method can detect a mismatch (RQ-010).
 - Related: FR-007, FR-056, AC-14, AC-15
 
+### DEC-A-022 — Evidence is untrusted input
+- Status: Approved (maintainer) · Date: 2026-12-16 · Audit decision D-07
+- Context: A crafted database or tool report could attack the software that opens it, or the examiner who opens the result (AUD-021, AUD-022).
+- Decision: Treat every evidence file and tool report as untrusted. Keep security requirements in [REQUIREMENTS.md](REQUIREMENTS.md#31-security-requirements) and a vulnerability policy in [SECURITY.md](../SECURITY.md).
+- Consequences: The individual requirements are Proposed until reviewed. The full threat model is task T7. Python offers SQLite's defensive mode only from 3.12, so the minimum version in DEC-A-002 may need revisiting (RQ-012).
+- Related: NFR-011 to NFR-018, AC-16, AC-17
+
+### DEC-A-023 — Matching on content gives only a possible duplicate
+- Status: Approved (maintainer) · Date: 2026-12-16 · Audit decision D-13
+- Context: Two real messages can share the conversation, sender, text and recorded second. VR-DUP-01 would have called them duplicates (AUD-043).
+- Decision: A match at tier 02, or at tier 03 with identical raw timestamps, within one source is a **possible duplicate** that needs manual review. `duplicate` requires stronger evidence: the same source record locator, or a verified historical-version relationship.
+- Related: VR-DUP-01, VR-DUP-03, AC-18
+
+### DEC-A-024 — Code checks gate code pull requests only
+- Status: Approved (maintainer) · Date: 2026-12-16 · Audit decision D-14
+- Context: Phase 0 has no code and no CI, so documentation and research pull requests could not meet the merge gates (AUD-044).
+- Decision: Ruff, Mypy, Pytest and CI gate pull requests that change code, once CI exists. Documentation and research pull requests follow their own checklist in [CONTRIBUTING.md](../CONTRIBUTING.md#8-pull-request-requirements).
+- Consequences: Until CI exists, a pull request that changes code or scripts reports which checks were run by hand.
+
+### DEC-A-025 — Knowledge documents live in the repository
+- Status: Approved (maintainer) · Date: 2026-12-16 · Resolves DEC-O-004
+- Decision: Knowledge documents stay in `docs/` and research documents in `research/`. A documentation site may be generated from them later, but the repository is the source.
+
+### DEC-A-026 — Purpose: reconcile reports and explain differences
+- Status: Approved (maintainer) · Date: 2026-12-16
+- Context: Calling the project a validation framework suggests it can certify a tool or a result. It cannot.
+- Decision: The stated purpose is to reconcile forensic tool reports and explain their differences. Independent examination of the evidence stays, as the means of explaining them.
+- Consequences: No requirement or classification is removed. The project name is unchanged.
+- Related: OBJ-1 to OBJ-4, DEC-A-015
+
+### DEC-A-027 — Record tool lineage with agreement
+- Status: Approved (maintainer) · Date: 2026-12-16
+- Context: Tools that share code or parsers can agree because they share the same error.
+- Decision: When sources agree, the report states what is known about their shared lineage: shared, none found, or unknown. "None found" is not proof of independence.
+- Related: FR-024, FR-057, AC-19, FIR-008, [known links](../research/tools/EXISTING_TOOLS_ANALYSIS.md#5-shared-lineage)
+
+### DEC-A-028 — Plugin and adapter interfaces stay internal at first
+- Status: Approved (maintainer) · Date: 2026-12-16 · Narrows DEC-P-001 and DEC-P-002
+- Decision: The interfaces are internal until a second schema uses them. Until then they may change without notice, and no compatibility is promised.
+- Consequences: Contributed plugins and adapters are developed inside this repository. The protocol design (DEC-P-001) and entry points (DEC-P-002) remain proposals.
+- Related: NFR-010
+
+### DEC-A-029 — Import recovered records, do not build recovery
+- Status: Approved (maintainer) · Date: 2026-12-16
+- Decision: The project does not write its own deleted-record recovery. It imports results from tools built for it. FQLite is a candidate and is not yet validated.
+- Consequences: Imported recovery results are tool output, not independent evidence. They default to "Not current (cause unknown)" (DEC-A-010). Rows that SQLite itself returns from a WAL are normal reading, not recovery, and the limit in DEC-A-021 applies to them.
+- Related: FR-014
+
 ## 4. Proposed decisions
 
 ### DEC-P-001 — Plugin and adapter protocols as defined in ARCHITECTURE.md
+- Scope: internal only until a second schema uses it (DEC-A-028).
 - Context: Need stable extension points.
 - Proposal: Python `Protocol` classes `ApplicationPlugin` and `ToolAdapter`, versioned with semantic versioning.
 - Alternatives: abstract base classes (DEC-R-003).
 - Consequences: Structural typing works well with Mypy; contributors need no inheritance from core classes.
 
 ### DEC-P-002 — Plugin discovery via Python entry points
+- Scope: not needed while the interfaces are internal (DEC-A-028).
 - Proposal: Plugins and adapters register through package entry points.
 - Alternatives: directory scanning (DEC-R-004).
 - Consequences: Standard packaging; third-party plugins installable separately. Trust model TBD.
@@ -214,16 +264,15 @@ Until the numbering question in AUD-010 is settled, newly approved decisions tak
 |---|---|---|---|
 | DEC-O-002 | Case workspace storage format | Files + JSON; SQLite case database; hybrid | Phase 1 start |
 | DEC-O-003 | Packaging and build backend | TBD | Phase 1 start |
-| DEC-O-004 | Location of knowledge documents | Repository `docs/`; separate site; both | Phase 1 start |
 | DEC-O-006 | HTML templating library | TBD, subject to license review | Phase 4 |
 | DEC-O-007 | Governance and maintainer model | TBD | M0 |
 | DEC-O-008 | Corpus storage for large binaries | Git LFS; release assets; external archive | Phase 2 |
 | DEC-O-009 | macOS support | Yes / no / best-effort | M3 |
 | DEC-O-010 | Whether identifiers in published datasets must be replaced | Replace; keep project-controlled numbers; decide per dataset | Before the first dataset is published |
 
-Resolved: DEC-O-001 by DEC-A-012, and DEC-O-005 by DEC-A-013.
+Resolved: DEC-O-001 by DEC-A-012, DEC-O-004 by DEC-A-025, and DEC-O-005 by DEC-A-013.
 
-Audit decisions still awaiting the maintainer: D-07, the governance part of D-10, D-13 and D-14. See [KNOWLEDGE_AUDIT.md](KNOWLEDGE_AUDIT.md#7-outstanding-decisions-requiring-your-approval).
+Audit decision still awaiting the maintainer: the governance part of D-10 (DEC-O-007). See [KNOWLEDGE_AUDIT.md](KNOWLEDGE_AUDIT.md#7-outstanding-decisions-requiring-your-approval).
 
 ## 7. Change history
 
@@ -232,3 +281,4 @@ Audit decisions still awaiting the maintainer: D-07, the governance part of D-10
 | 2026-12-16 | Initial decision register created. |
 | 2026-12-16 | v0.2.0: added DEC-A-008 to DEC-A-020 after maintainer approval (audit D-01 to D-06, D-08, D-09, D-10 in part, D-11 and D-12; DEC-O-001; DEC-O-005). Added DEC-O-010. Affected documents updated to match. |
 | 2026-12-16 | v0.3.0: added DEC-A-021 on the S07 limit. |
+| 2026-12-16 | v0.4.0: added DEC-A-022 to DEC-A-029 after maintainer approval (audit D-07, D-13, D-14; DEC-O-004; the remaining proposals in the Phase 0 report). Governance left open. |

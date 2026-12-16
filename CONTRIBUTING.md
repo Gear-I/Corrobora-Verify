@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.2.0 |
+| Document version | 0.3.0 |
 | Status | Draft — **Proposed** contribution process |
 | Last updated | 2026-12-16 |
 | Project phase | Phase 0: Research and Feasibility |
@@ -81,6 +81,7 @@ Do not install software on shared or evidence-handling machines without the owne
 
 ## 7. Plugin and adapter development
 
+- The plugin and adapter interfaces are internal until a second schema uses them, and may change without notice (DEC-A-028). Develop plugins inside this repository, and open an issue first.
 - Implement the protocols in [ARCHITECTURE.md](docs/ARCHITECTURE.md#4-application-plugin-architecture).
 - Each schema signature or report format must reference a verified finding and a corpus dataset.
 - Include `known_limitations()` content.
@@ -89,18 +90,30 @@ Do not install software on shared or evidence-handling machines without the owne
 
 ## 8. Pull request requirements
 
-Each PR must:
+Every PR must:
 
 - [ ] Have a `Signed-off-by` line on every commit (DEC-A-018).
 - [ ] Reference an issue.
 - [ ] Describe the change, assumptions and limitations.
-- [ ] Identify affected components.
-- [ ] Include tests (unit, and integration where relevant).
-- [ ] Pass CI on Windows and Linux.
-- [ ] Update documentation affected by the change.
-- [ ] Justify any golden-report change.
 - [ ] For major architectural changes: link an approved decision in [DECISIONS.md](docs/DECISIONS.md).
 - [ ] Confirm no real evidence or personal data is included.
+
+A PR that changes **documentation or research** must also:
+
+- [ ] Have working links.
+- [ ] Bump the version and date of every changed document that carries them.
+- [ ] Label verified findings and hypotheses, and cite sources.
+- [ ] Leave no contradiction with the [owning document](docs/KNOWLEDGE_INDEX.md#single-sources-of-truth).
+
+A PR that changes **code** must also:
+
+- [ ] Identify affected components.
+- [ ] Include tests (unit, and integration where relevant).
+- [ ] Pass CI on Windows and Linux, once CI exists (DEC-A-024). Until then, say which checks were run by hand, and where.
+- [ ] Update documentation affected by the change.
+- [ ] Justify any golden-report change.
+
+A PR that changes both follows both lists.
 
 At least one maintainer review is required; forensic-logic changes need a reviewer with forensic expertise (policy TBD).
 
@@ -115,7 +128,7 @@ At least one maintainer review is required; forensic-logic changes need a review
 - Never upload confidential evidence to the repository, issues, discussions, CI logs or third-party services (including AI assistants).
 - When reporting a bug found in casework, reproduce it with synthetic data first; share only the synthetic reproduction.
 - Strip or replace identifiers in logs and screenshots.
-- Report suspected data leaks to maintainers privately (contact method TBD).
+- Report suspected data leaks to maintainers privately, as described in [SECURITY.md](SECURITY.md).
 - Follow your jurisdiction's laws and your organisation's policies on evidence handling.
 
 ## 11. Issue templates (Proposed)

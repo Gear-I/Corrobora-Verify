@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.3.1 |
+| Document version | 0.4.0 |
 | Status | Draft — **Proposed** normalized models; field names may change |
 | Last updated | 2026-12-16 |
 | Project phase | Phase 0: Research and Feasibility |
@@ -50,6 +50,7 @@ The base type for every extracted or imported record.
 | `producer` | `str` | Plugin ID or adapter ID. |
 | `producer_version` | `str` | |
 | `tool_name` / `tool_version` | `str \| None` | For tool reports only. |
+| `tool_lineage` | `list[{ shares_with: str, basis: str }] \| Literal["none_found","unknown"] \| None` | For tool reports only. Code or parsers known to be shared with other tools, and the source of that information (DEC-A-027). `none_found` does not mean independent. |
 | `adapter_validation_status` | `Literal["validated","unvalidated"] \| None` | For tool reports only. |
 
 ## 4. Message and conversation models
@@ -155,7 +156,7 @@ Note: commonly cited encodings for WhatsApp data (for example Unix epoch millise
 | Field | Type | Description |
 |---|---|---|
 | `discrepancy_id` | `str` | |
-| `discrepancy_type` | `Literal["missing_in_source","extra_in_source","duplicate","timestamp_mismatch","content_mismatch","attribute_mismatch","count_mismatch","state_mismatch","ambiguous_match"]` | Detection rules in [VALIDATION_RULES.md](VALIDATION_RULES.md). |
+| `discrepancy_type` | `Literal["missing_in_source","extra_in_source","duplicate","possible_duplicate","timestamp_mismatch","content_mismatch","attribute_mismatch","count_mismatch","state_mismatch","ambiguous_match"]` | Detection rules in [VALIDATION_RULES.md](VALIDATION_RULES.md). |
 | `subjects` | `list[str]` | Artifact IDs involved. |
 | `sources_compared` | `list[str]` | Source IDs. |
 | `field` | `str \| None` | Field that differs. |
