@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.3.0 |
+| Document version | 0.4.0 |
 | Status | Active — living document |
 | Last updated | 2026-12-16 |
 | Project phase | Phase 0: Research and Feasibility |
@@ -94,7 +94,7 @@ Based on documentation and source code. No tool was run. Versions and details: [
 
 | ID | Title | RQ | Dataset | Status | Result | Reproduced? |
 |---|---|---|---|---|---|---|
-| EXP-001 | Safe SQLite access using disposable copies ([protocol](experiments/EXP-001_PROTOCOL.md)) | RQ-003 | Fabricated test DBs | Run on Windows and Linux | Needs review: H1–H4 and H6 hold; H5 has exceptions in S07 ([results](experiments/EXP-001_RESULTS.md)) | No |
+| EXP-001 | Safe SQLite access using disposable copies ([protocol](experiments/EXP-001_PROTOCOL.md)) | RQ-003 | Fabricated test DBs | Run on Windows and Linux | Supported with limits (DEC-A-021): H1–H4 and H6 hold; H5 has exceptions in S07 ([results](experiments/EXP-001_RESULTS.md)) | No |
 | EXP-002 | Timestamp encoding verification on an authorized/synthetic WhatsApp dataset | RQ-004 | TBD | Planned | — | — |
 
 ### 4.1 Preliminary observations
@@ -169,7 +169,7 @@ Priorities and blockers for RQ-010 to RQ-019 are for the maintainer to set.
 |---|---|---|
 | RQ-001 | Scoping review and overlap analysis done | Read RVEF, the Chae protocol and Argus; maintainer decision |
 | RQ-002 | Public images and generation methods listed | Image terms; legal review of scripted activity |
-| RQ-003 | EXP-001 run on Windows and Linux | Maintainer decision on S07; independent reproduction |
+| RQ-003 | EXP-001 run on Windows and Linux | Independent reproduction |
 | RQ-004, RQ-005 | Reported encodings collected | EXP-002; pilot comparison |
 | RQ-006 | LEAPP does not export message identifiers; WAInsight and WhatsApp-Chat-Exporter do (source code) | Confirm by running the tools |
 | RQ-007 | Conflicting reports collected | Scripted deletion tests |
@@ -197,3 +197,4 @@ Citation style: TBD (APA or IEEE).
 | 2026-12-16 | Log created with initial hypotheses and research questions. |
 | 2026-12-16 | v0.2.0: added LIT-001 to LIT-023, overlap analysis, one preliminary observation, HYP-006 to HYP-010, RQ-010 to RQ-019 (DEC-A-020) and research question progress. EXP-001 protocol approved and scripts written, not run. No verified findings added. |
 | 2026-12-16 | v0.3.0: recorded the EXP-001 runs on Windows and Linux. No verified findings added. |
+| 2026-12-16 | v0.4.0: S07 accepted as a documented limit (DEC-A-021). |

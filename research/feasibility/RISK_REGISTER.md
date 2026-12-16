@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.1.0 |
+| Document version | 0.2.0 |
 | Status | Draft — for review and approval |
 | Last updated | 2026-12-16 |
 | Project phase | Phase 0: Research and Feasibility |
@@ -16,6 +16,7 @@ Likelihood and impact are judgements (Low, Medium, High), not measurements. All 
 |---|---|---|---|---|---|
 | R-01 | Opening a copy changes it or its sidecar files (AUD-001) | High | High | Reference copy plus disposable analysis copy; hash before and after | Any hash change |
 | R-02 | WAL content ignored, so new records are missed and deleted ones shown as live | High | High | Read with and without WAL; report the difference | WAL present |
+| R-25 | A WAL from a different database is read as if it belonged, mixing in foreign records | Unknown | High | Statement in every report that uses a WAL; acquisition recorded in the manifest (DEC-A-021). Cannot be detected at present (RQ-010) | WAL present |
 | R-03 | Validator repeats a mistake shared with the tools it checks | Medium | High | Own schema experiments; second SQLite reader; published error rates | Same source used for query and tool |
 | R-04 | Agreement between related tools is presented as corroboration | High | High | Record lineage; show "not independent" | Autopsy with LEAPP, Crush with LEAPP |
 | R-05 | "Validated" is read as proof that a message is genuine | Medium | High | Mandatory definition in every report (DEC-A-015) | Peer review of the wording |
@@ -63,3 +64,4 @@ R-01, R-02, R-06, R-16 and R-18. The first three are solvable by design and shou
 | Date | Change |
 |---|---|
 | 2026-12-16 | Initial register. |
+| 2026-12-16 | v0.2.0: added R-25 (DEC-A-021). |

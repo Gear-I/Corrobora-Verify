@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.2.0 |
+| Document version | 0.3.0 |
 | Status | Active — living document |
 | Last updated | 2026-12-16 |
 | Project phase | Phase 0: Research and Feasibility |
@@ -154,6 +154,16 @@ Until the numbering question in AUD-010 is settled, newly approved decisions tak
 - Decision: Add RQ-010 to RQ-019 to the [research log](../research/RESEARCH_LOG.md#7-unresolved-research-questions).
 - Related: AUD-030, AUD-031
 
+### DEC-A-021 — A WAL's match to its database is not established
+- Status: Approved (maintainer) · Date: 2026-12-16
+- Context: In EXP-001 case S07, SQLite combined a fabricated database with a WAL from a different one. It raised no error, and `quick_check` returned `ok`. Procedure P could not tell this from a healthy database ([results](../research/experiments/EXP-001_RESULTS.md#3-main-result-a-wal-from-another-database)).
+- Decision: Accept this as a documented limit, with two rules:
+  1. Every report that uses a WAL states that its match to the database was not established.
+  2. The evidence manifest records whether the database and the WAL were acquired together, with the basis for that statement, or "unknown".
+- Consequences: Acquisition together supports the match but does not prove it, so rule 1 applies in every case. EXP-001 is "Supported with limits".
+- Revisit if: a tested method can detect a mismatch (RQ-010).
+- Related: FR-007, FR-056, AC-14, AC-15
+
 ## 4. Proposed decisions
 
 ### DEC-P-001 — Plugin and adapter protocols as defined in ARCHITECTURE.md
@@ -221,3 +231,4 @@ Audit decisions still awaiting the maintainer: D-07, the governance part of D-10
 |---|---|
 | 2026-12-16 | Initial decision register created. |
 | 2026-12-16 | v0.2.0: added DEC-A-008 to DEC-A-020 after maintainer approval (audit D-01 to D-06, D-08, D-09, D-10 in part, D-11 and D-12; DEC-O-001; DEC-O-005). Added DEC-O-010. Affected documents updated to match. |
+| 2026-12-16 | v0.3.0: added DEC-A-021 on the S07 limit. |

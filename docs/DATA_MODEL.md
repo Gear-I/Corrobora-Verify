@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.2.0 |
+| Document version | 0.3.0 |
 | Status | Draft — **Proposed** normalized models; field names may change |
 | Last updated | 2026-12-16 |
 | Project phase | Phase 0: Research and Feasibility |
@@ -132,6 +132,7 @@ Note: commonly cited encodings for WhatsApp data (for example Unix epoch millise
 | `related_to` | `str \| None` (e.g. WAL → main DB) |
 | `reference_copy` | `{path, sha256, verified_at, verified: bool}` |
 | `analysis_copies` | `list[{copy_id, path, sha256_before, sha256_after, open_mode, changes: list[str]}]` |
+| `acquired_with_main` | `{value: Literal["yes","no","unknown"], basis: str \| None}`, required when `role` is `wal` (DEC-A-021) |
 | `acquisition_notes` | `str \| None` |
 
 ### 7.2 ProvenanceRef
