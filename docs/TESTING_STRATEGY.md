@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.2.0 |
+| Document version | 0.3.0 |
 | Status | Draft — **Proposed** |
 | Last updated | 2026-12-16 |
 | Project phase | Phase 0: Research and Feasibility |
@@ -102,6 +102,7 @@ Discrepancies between the framework and ground truth are framework defects or gr
 | Analysis copy changes during a run | Change logged; run continues (AC-12). |
 | SQLite asked to open an original or reference copy | Refused. |
 | Database with WAL and SHM sidecars | Original and reference sidecars unchanged; analysis-copy changes logged. |
+| Database beside a WAL from a different database | Report states that the match was not established (AC-14). Detection is not expected (DEC-A-021). |
 | File system timestamp check on originals | Modification times unchanged. Access-time behaviour depends on OS/mount settings — recorded, not asserted (TBD). |
 | Static check | No code path opens evidence paths with write modes (lint rule or test, implementation TBD). |
 

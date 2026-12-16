@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.2.1 |
+| Document version | 0.2.2 |
 | Status | Draft — **Proposed** architecture; not yet approved. Mandated and approved items are marked and recorded in [DECISIONS.md](DECISIONS.md). |
 | Last updated | 2026-12-16 |
 | Project phase | Phase 0: Research and Feasibility |
@@ -277,7 +277,7 @@ Note: in the repository, the knowledge files move under `docs/` and relative lin
 Input containers (ZIP, TAR, backups) are out of scope until Phase 4 (DEC-A-017).
 
 - TBD: Case workspace storage format — plain files plus JSON, or a SQLite case database (DEC-O-002).
-- TBD: How SQLite opens an analysis copy (RQ-003). Tested in [EXP-001](../research/experiments/EXP-001_RESULTS.md); it cannot detect a WAL from another database (RQ-010).
+- TBD: How SQLite opens an analysis copy (RQ-003). Tested in [EXP-001](../research/experiments/EXP-001_RESULTS.md); it cannot detect a WAL from another database, which is accepted as a documented limit (DEC-A-021).
 - TBD: Whether WAL-frame and free-page recovery is core functionality or a plugin-supplied capability.
 - TBD: Plugin sandboxing — trust model for third-party plugins.
 - TBD: Streaming vs in-memory processing for large databases.

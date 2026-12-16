@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.2.0 |
+| Document version | 0.3.0 |
 | Status | Draft — principles derived from project instructions are **Mandated (PI)**; elaborations are **Proposed** unless a decision is cited |
 | Last updated | 2026-12-16 |
 | Project phase | Phase 0: Research and Feasibility |
@@ -34,6 +34,14 @@ This document is the single source of truth for the forensic rules that govern C
 - Any mismatch in an original or reference copy, or in an analysis copy before first use, stops the run and is reported. It is never silently corrected.
 - The evidence manifest records each file's path, size, SHA-256, and file system timestamps where available.
 - Additional algorithms (for example MD5 or SHA-1 for compatibility with legacy case records) may be recorded alongside, but never instead of, SHA-256. *(Proposed)*
+
+### 2.1 Matching a WAL to its database
+
+SQLite can combine a database with a WAL from a different one and raise no error (EXP-001, fabricated data only). Therefore (DEC-A-021):
+
+- a clean integrity check is never described as evidence that the files belong together;
+- every report that uses a WAL states that the match was not established;
+- the manifest records whether the two files were acquired together, and the basis. This supports the match but does not prove it.
 
 ## 3. Evidence provenance
 

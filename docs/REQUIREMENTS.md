@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.2.0 |
+| Document version | 0.3.0 |
 | Status | Draft — all requirements **Proposed** unless marked **Mandated** or **Approved** |
 | Last updated | 2026-12-16 |
 | Project phase | Phase 0: Research and Feasibility |
@@ -29,6 +29,7 @@
 | FR-004 | The system shall keep SQLite sidecar files together with their main database in working copies. | Must | Mandated (PI) |
 | FR-005 | The system shall record an evidence manifest (path, size, hash, file system timestamps where available, acquisition notes). | Must | Proposed |
 | FR-006 | The system shall re-verify reference-copy hashes at the end of each run and fail the run on any change. It shall hash analysis copies before and after use and log every change. | Must | Approved (DEC-A-008) |
+| FR-007 | The evidence manifest shall record, for each WAL file, whether it was acquired together with its main database (yes, no or unknown) and the basis for that statement. | Must | Approved (DEC-A-021) |
 
 ### 2.2 Schema detection and application plugins
 
@@ -78,6 +79,7 @@
 | FR-053 | Every report shall include the evidence manifest, framework version, plugin and adapter versions, configuration and run timestamp. | Must | Proposed |
 | FR-054 | Every report shall record the exact validation queries executed. | Must | Mandated (PI) |
 | FR-055 | Every report that uses the *Validated* classification shall include its standard definition ([VALIDATION_RULES.md](VALIDATION_RULES.md#23-meaning-of-validated)). | Must | Approved (DEC-A-015) |
+| FR-056 | Every report that uses a WAL file shall state that its match to the main database was not established. | Must | Approved (DEC-A-021) |
 
 ### 2.7 Interface
 
@@ -130,7 +132,7 @@ The MVP targets milestone **M3** in [ROADMAP.md](ROADMAP.md). MVP-03, MVP-04 and
 | ID | Requirement |
 |---|---|
 | MVP-01 | CLI commands to create a case, ingest evidence, import reports, run validation and export reports. |
-| MVP-02 | Evidence ingestion with hashing, working copies and verification (FR-001 to FR-006). Accepts only files and folders that are already extracted; ZIP, TAR and backup containers follow in Phase 4 (DEC-A-017). |
+| MVP-02 | Evidence ingestion with hashing, working copies and verification (FR-001 to FR-007). Accepts only files and folders that are already extracted; ZIP, TAR and backup containers follow in Phase 4 (DEC-A-017). |
 | MVP-03 | One WhatsApp **Android** plugin for at least one verified schema variant, assigning only the Active and Unknown states (DEC-A-011, DEC-A-013). |
 | MVP-04 | One named-tool adapter (ALEAPP) validated against a synthetic dataset, plus a generic CSV/JSON adapter tested for mapping correctness (DEC-A-011). |
 | MVP-05 | Deterministic matching and the five classifications for message records. |
@@ -155,6 +157,8 @@ The MVP targets milestone **M3** in [ROADMAP.md](ROADMAP.md). MVP-03, MVP-04 and
 | AC-11 | A one-hour offset seeded in the synthetic dataset appears as `timestamp_mismatch`, not as a missing record plus an extra one. | DEC-A-009 |
 | AC-12 | Every change to an analysis copy during a run appears in the provenance ledger. | FR-006 |
 | AC-13 | Every report containing a *Validated* result includes the standard definition. | FR-055 |
+| AC-14 | Every report that uses a WAL contains the statement required by FR-056, even when `quick_check` returns `ok`. | FR-056 |
+| AC-15 | Every WAL entry in the manifest says whether the WAL was acquired with its database, and on what basis. Missing information is recorded as "unknown". | FR-007 |
 
 ## 7. Out-of-scope functionality
 

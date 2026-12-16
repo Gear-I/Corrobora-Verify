@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.5.0 |
+| Document version | 0.6.0 |
 | Status | Draft — for review and approval |
 | Last updated | 2026-12-16 |
 | Project phase | Phase 0: Research and Feasibility |
@@ -110,7 +110,7 @@ D-01 to D-14, DEC-O-001, DEC-O-004, DEC-O-005 and the revisions in section 4.
 - [ ] Knowledge set updated accordingly, with no contradiction left on licence, matching or evidence copies.
 
 ### T2 — Run EXP-001, safe SQLite access
-*[Protocol](experiments/EXP-001_PROTOCOL.md) approved. Run on Windows and Linux. Open: the S07 decision and independent reproduction ([results](experiments/EXP-001_RESULTS.md)).*
+*[Protocol](experiments/EXP-001_PROTOCOL.md) approved. Run on Windows and Linux. Supported with limits (DEC-A-021). Open: independent reproduction ([results](experiments/EXP-001_RESULTS.md)).*
 - [ ] Written protocol exists before the run.
 - [ ] Fabricated databases cover: WAL with and without `-shm`, rollback journal, empty WAL, damaged WAL, read-only folder, path with spaces.
 - [ ] Run on Windows and Linux, at least three times each, with Python and SQLite versions recorded.
@@ -166,3 +166,4 @@ Running the experiment scripts in T2, installing the tools for T4 in an isolated
 | 2026-12-16 | v0.3.0: EXP-001 protocol approved and scripts written. |
 | 2026-12-16 | v0.4.0: updated decision status and file locations. |
 | 2026-12-16 | v0.5.0: recorded the EXP-001 runs on Windows and Linux. |
+| 2026-12-16 | v0.6.0: S07 accepted as a documented limit. |

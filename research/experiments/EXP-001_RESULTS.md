@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.2.0 |
-| Status | **All four planned runs done. Overall result: Needs review**, because of the S07 exceptions. Not independently reproduced, so not a verified finding. |
+| Document version | 0.3.0 |
+| Status | **All four planned runs done. Overall result: Supported with limits** (DEC-A-021). Not independently reproduced, so not a verified finding. |
 | Last updated | 2026-12-16 |
 | Project phase | Phase 0: Research and Feasibility |
 | Related | [EXP-001_PROTOCOL.md](EXP-001_PROTOCOL.md) · [Scripts](exp-001/README.md) · [RESEARCH_LOG.md](../RESEARCH_LOG.md) |
@@ -86,14 +86,17 @@ Code review found four faults after the runs. They were fixed, and each was repr
 
 ## 6. Still needed
 
-- [ ] Decide how Procedure P should handle S07. Proposals for the maintainer, **not adopted**:
-  - state in every report that uses a WAL that its match to the database was not established;
-  - record whether the database and WAL were acquired together, and from which source;
-  - never describe a clean integrity check as evidence that the files belong together;
-  - study whether comparing page content can reveal a mismatch (RQ-010).
+- [ ] Study whether comparing page content can reveal a mismatched WAL (RQ-010).
 - [ ] Independent reproduction by someone other than the operator. Reproducer: TBD.
 
-The protocol allows "Supported with limits" once the S07 exceptions are accepted as a documented limit. That is the maintainer's decision.
+### Accepted limit
+
+On 2026-12-16 the maintainer accepted S07 as a documented limit ([DEC-A-021](../../docs/DECISIONS.md)). Under protocol section 8, this makes the result "Supported with limits":
+
+- every report that uses a WAL must state that its match to the database was not established;
+- the evidence manifest must record whether the two files were acquired together.
+
+`evaluate.py` still prints "NEEDS REVIEW". It reports the exceptions and cannot record a decision about them.
 
 ## 7. Change history
 
@@ -101,3 +104,4 @@ The protocol allows "Supported with limits" once the S07 exceptions are accepted
 |---|---|
 | 2026-12-16 | Windows results recorded. |
 | 2026-12-16 | v0.2.0: Linux results and script fixes recorded. |
+| 2026-12-16 | v0.3.0: S07 accepted as a documented limit; result set to "Supported with limits". |
