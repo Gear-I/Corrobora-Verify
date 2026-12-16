@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.1.0 |
+| Document version | 0.3.0 |
 | Status | Draft — for review and approval |
 | Last updated | 2026-12-16 |
 | Project phase | Phase 0: Research and Feasibility |
@@ -18,7 +18,8 @@ No software has been implemented. Nothing in this set claims that any applicatio
 | Marker | Meaning |
 |---|---|
 | **Proposed** | Suggested by the documentation; not yet approved by the project maintainer. |
-| **Approved** | Accepted by the maintainer, or mandated by the project instructions. Recorded in [DECISIONS.md](DECISIONS.md). |
+| **Mandated (PI)** | Stated in the project instructions set by the project owner. |
+| **Approved** | Accepted by the maintainer. Recorded in [DECISIONS.md](DECISIONS.md). |
 | **Verified finding** | Confirmed by a documented, reproducible experiment logged in [RESEARCH_LOG.md](../research/RESEARCH_LOG.md). |
 | **Hypothesis** | Plausible but not yet confirmed by this project. Must not be relied on in software or reports. |
 | **Not yet validated** | An integration or format the project intends to examine but has not tested. |
@@ -43,6 +44,27 @@ No software has been implemented. Nothing in this set claims that any applicatio
 | 13 | [DECISIONS.md](DECISIONS.md) | Architectural decision records: approved, proposed, rejected, outstanding | Maintainers |
 | 14 | [CLAUDE.md](../CLAUDE.md) | Persistent instructions for Claude Code working in the repository | AI assistants, maintainers |
 | 15 | KNOWLEDGE_INDEX.md | This index | Everyone |
+| 16 | [KNOWLEDGE_AUDIT.md](KNOWLEDGE_AUDIT.md) | Consistency audit of this set, partly applied; some decisions still pending | Maintainers |
+
+### Phase 0 research documents
+
+These record research carried out in Phase 0. They are drafts, contain no verified findings, and do not themselves change any decision.
+
+| Document | Purpose |
+|---|---|
+| [PHASE_0_REPORT.md](../research/PHASE_0_REPORT.md) | Conclusions, recommendation and proposed next tasks. **Start here.** |
+| [LITERATURE_REVIEW.md](../research/literature/LITERATURE_REVIEW.md) | Prior work, guidance, conflicts and sources not accessed |
+| [EXISTING_TOOLS_ANALYSIS.md](../research/tools/EXISTING_TOOLS_ANALYSIS.md) | Tools examined, at recorded commits |
+| [FEATURE_COMPARISON.md](../research/tools/FEATURE_COMPARISON.md) | Side-by-side tables |
+| [RESEARCH_GAP_ANALYSIS.md](../research/feasibility/RESEARCH_GAP_ANALYSIS.md) | Whether a meaningful gap exists |
+| [TECHNICAL_FEASIBILITY.md](../research/feasibility/TECHNICAL_FEASIBILITY.md) | Feasibility by component, with the preliminary WAL check |
+| [LICENSING_ANALYSIS.md](../research/feasibility/LICENSING_ANALYSIS.md) | Tool, dataset and WhatsApp terms |
+| [RISK_REGISTER.md](../research/feasibility/RISK_REGISTER.md) | Forensic, technical, project and legal risks |
+| [EXP-001_PROTOCOL.md](../research/experiments/EXP-001_PROTOCOL.md) | Approved protocol for safe SQLite access, with [scripts](../research/experiments/exp-001/README.md) |
+| [EXP-001_RESULTS.md](../research/experiments/EXP-001_RESULTS.md) | Results on Windows and Linux; one open limit, not independently reproduced |
+| [DATASET_INVENTORY.md](../research/datasets/DATASET_INVENTORY.md) | Candidate datasets and generation methods |
+| [Android ARTIFACT_RESEARCH.md](../research/whatsapp/android/ARTIFACT_RESEARCH.md) | Reported WhatsApp Android structures |
+| [iOS ARTIFACT_RESEARCH.md](../research/whatsapp/ios/ARTIFACT_RESEARCH.md) | Reported WhatsApp iOS structures |
 
 ## Relationships
 
@@ -86,13 +108,14 @@ To avoid duplication, each topic has one owning document. Other documents link t
 | Tool integration status | [SUPPORTED_TOOLS.md](SUPPORTED_TOOLS.md) |
 | Decision status (approved / proposed / rejected) | [DECISIONS.md](DECISIONS.md) |
 | Verified findings and hypotheses | [RESEARCH_LOG.md](../research/RESEARCH_LOG.md) |
+| Literature detail and evidence labels | [LITERATURE_REVIEW.md](../research/literature/LITERATURE_REVIEW.md) |
 | Phases and milestones | [ROADMAP.md](ROADMAP.md) |
 
 ## Suggested reading order
 
 1. New to the project: PROJECT_OVERVIEW → FORENSIC_PRINCIPLES → ROADMAP → CONTRIBUTING.
 2. Developers: add REQUIREMENTS → ARCHITECTURE → DATA_MODEL → VALIDATION_RULES → TESTING_STRATEGY → DECISIONS.
-3. Researchers: add RESEARCH_METHODOLOGY → RESEARCH_LOG → SUPPORTED_TOOLS.
+3. Researchers: add RESEARCH_METHODOLOGY → RESEARCH_LOG → SUPPORTED_TOOLS → PHASE_0_REPORT.
 
 ## Document maintenance
 

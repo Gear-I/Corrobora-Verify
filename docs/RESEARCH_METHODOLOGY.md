@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.1.0 |
+| Document version | 0.2.0 |
 | Status | Draft — **Proposed** methodology |
 | Last updated | 2026-12-16 |
 | Project phase | Phase 0: Research and Feasibility |
@@ -91,8 +91,8 @@ Approach A is the reference for any claim about real application or tool behavio
 
 ### 4.2 Dataset requirements
 
-- No real personal data. Use dedicated test accounts and fictional names.
-- Phone numbers: TBD — use numbers reserved for testing or fiction where available, and document the choice.
+- No personal data of real people. Use dedicated test accounts and fictional names.
+- Phone numbers: numbers reserved for testing or fiction in fabricated data; only project-controlled numbers in scripted real-app data, recorded in the datasheet (DEC-A-016).
 - Conversation scripts are written in advance and versioned; they form the basis of ground truth.
 - Each dataset has a datasheet: ID, creation method, devices, versions, dates, script, acquisition method, file hashes, known limitations, license.
 - TBD: Legal and terms-of-service review for creating test accounts and acquiring data from them.
@@ -122,7 +122,7 @@ Commercial tools: whether their outputs may be studied, published or redistribut
 
 ## 7. Independent reproduction
 
-- A finding is **verified** once it has been reproduced from the written protocol. For milestone M3 and beyond, at least one reproduction must be by someone who did not run the original experiment.
+- A finding is **verified** once it has been reproduced from the written protocol. From milestone M4, at least one reproduction must be by someone who did not run the original experiment (DEC-A-019). An experiment's own protocol may require this earlier.
 - Reproducers record environment differences and results in the research log.
 - A failed reproduction downgrades a finding to hypothesis until resolved.
 

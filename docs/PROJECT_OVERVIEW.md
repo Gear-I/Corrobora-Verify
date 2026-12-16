@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.1.0 |
+| Document version | 0.2.0 |
 | Status | Draft — for review and approval |
 | Last updated | 2026-12-16 |
 | Project phase | Phase 0: Research and Feasibility |
@@ -110,6 +110,7 @@ The full rules are in [FORENSIC_PRINCIPLES.md](FORENSIC_PRINCIPLES.md). In short
 
 - Never modify original evidence.
 - Every conclusion is backed by evidence, an explanation and its limitations.
+- "Validated" means consistent with the examined evidence. It does not prove that an event happened ([definition](VALIDATION_RULES.md#23-meaning-of-validated)).
 - Verified findings are kept separate from hypotheses.
 - Nothing is called "supported" until it has been tested.
 - Only authorized or synthetic data is used.
@@ -120,7 +121,6 @@ The project is in **Phase 0: Research and Feasibility**. The current work is est
 
 ## 10. Open questions
 
-- TBD: Open-source license (see DEC-O-001 in [DECISIONS.md](DECISIONS.md)).
 - TBD: Governance model and maintainer roles.
 - TBD: Degree of overlap with existing open-source projects (Phase 0 literature and tool review).
 - TBD: Name and trademark clearance for "Corrobora Verify".

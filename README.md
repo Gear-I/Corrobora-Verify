@@ -34,6 +34,7 @@ Start with the [Knowledge Index](docs/KNOWLEDGE_INDEX.md).
 | [Supported Tools](docs/SUPPORTED_TOOLS.md) | Proposed tool integrations (none validated) |
 | [Decisions](docs/DECISIONS.md) | Architectural decision records |
 | [Research Log](research/RESEARCH_LOG.md) | Research questions, hypotheses, findings |
+| [Phase 0 Report](research/PHASE_0_REPORT.md) | Feasibility research, recommendation and next tasks |
 | [Contributing](CONTRIBUTING.md) | How to contribute |
 
 ## Contributing
