@@ -1,0 +1,118 @@
+# Contributing to Corrobora Verify
+
+| Field | Value |
+|---|---|
+| Document version | 0.1.0 |
+| Status | Draft — **Proposed** contribution process |
+| Last updated | 2026-12-16 |
+| Project phase | Phase 0: Research and Feasibility |
+| Related | [FORENSIC_PRINCIPLES.md](docs/FORENSIC_PRINCIPLES.md) · [TESTING_STRATEGY.md](docs/TESTING_STRATEGY.md) · [RESEARCH_METHODOLOGY.md](docs/RESEARCH_METHODOLOGY.md) · [ARCHITECTURE.md](docs/ARCHITECTURE.md) · [DECISIONS.md](docs/DECISIONS.md) |
+
+Thank you for your interest. Corrobora Verify welcomes contributors at every level of experience — researchers, examiners, developers, testers, dataset builders, reviewers and writers.
+
+## 1. Before you start
+
+1. Read [PROJECT_OVERVIEW.md](docs/PROJECT_OVERVIEW.md) and [FORENSIC_PRINCIPLES.md](docs/FORENSIC_PRINCIPLES.md). The forensic principles are non-negotiable.
+2. Check [ROADMAP.md](docs/ROADMAP.md) for the current phase. **During Phase 0, the most valuable contributions are research, peer review of these documents, tool-format knowledge, and dataset planning.** Product code is not being accepted until Phase 1 begins.
+3. Look for open issues; comment before starting larger work so effort is not duplicated.
+
+TBD: Code of conduct (proposal: adopt a widely used community code of conduct), communication channels, governance and licensing (DEC-O-001). Contributions cannot be accepted until a license is chosen.
+
+## 2. Ways to contribute
+
+| Area | Examples |
+|---|---|
+| Research | Literature summaries, experiment protocols, reproduction of findings |
+| Datasets | Synthetic dataset scripts, ground-truth files, datasheets |
+| Tool knowledge | Report format documentation for a tool you use |
+| Code | Core features, adapters, plugins (from Phase 1) |
+| Testing | Cross-platform runs, regression cases, edge cases |
+| Peer review | Reviewing PRs, methodology and findings |
+| Documentation | Tutorials, clarifications, translations |
+
+## 3. Development environment (Proposed, from Phase 1)
+
+- Python 3.11 or later.
+- Windows or Linux.
+- Git.
+- Create a virtual environment and install development dependencies (exact command TBD once the build backend is chosen, DEC-O-003).
+- Tools: Ruff (lint and format), Mypy (types), Pytest (tests). Pre-commit hooks: Proposed.
+
+Do not install software on shared or evidence-handling machines without the owner's permission.
+
+## 4. Coding standards
+
+- Type hints on all public functions; Mypy must pass.
+- Ruff must pass with the repository configuration.
+- Pydantic models for all data crossing component boundaries.
+- No component other than evidence ingestion touches original evidence paths.
+- No network access in analysis code.
+- Docstrings on public APIs explaining forensic assumptions.
+- Prefer clarity over cleverness; small, testable functions.
+- Every new dependency: state its license, maintenance status and why it is needed in the PR.
+
+## 5. Research contributions
+
+- Follow [RESEARCH_METHODOLOGY.md](docs/RESEARCH_METHODOLOGY.md).
+- Submit a research issue describing the question (`RQ`), then a protocol (`EXP`) before running experiments where possible.
+- Clearly label every claim as **verified finding** (with reproducible protocol and results) or **hypothesis**.
+- Cite sources. Never present unverified claims, including from literature or vendor material, as verified.
+- Negative and inconclusive results are welcome.
+
+## 6. Dataset contributions
+
+- **Synthetic or explicitly authorized data only.** Never submit real case evidence, client data or data about real people without documented consent.
+- Include a datasheet (see [TESTING_STRATEGY.md](docs/TESTING_STRATEGY.md#4-synthetic-forensic-corpus)) and ground truth.
+- Confirm you have the right to license the dataset under the project's license.
+- Large files: storage approach TBD; open an issue first.
+- Maintainers may decline datasets that cannot be shown to be free of personal data.
+
+## 7. Plugin and adapter development
+
+- Implement the protocols in [ARCHITECTURE.md](docs/ARCHITECTURE.md#4-application-plugin-architecture).
+- Each schema signature or report format must reference a verified finding and a corpus dataset.
+- Include `known_limitations()` content.
+- Unvalidated plugins/adapters may be merged only as **Prototype** status and must mark outputs "unvalidated".
+- Update [SUPPORTED_TOOLS.md](docs/SUPPORTED_TOOLS.md) status accordingly.
+
+## 8. Pull request requirements
+
+Each PR must:
+
+- [ ] Reference an issue.
+- [ ] Describe the change, assumptions and limitations.
+- [ ] Identify affected components.
+- [ ] Include tests (unit, and integration where relevant).
+- [ ] Pass CI on Windows and Linux.
+- [ ] Update documentation affected by the change.
+- [ ] Justify any golden-report change.
+- [ ] For major architectural changes: link an approved decision in [DECISIONS.md](docs/DECISIONS.md).
+- [ ] Confirm no real evidence or personal data is included.
+
+At least one maintainer review is required; forensic-logic changes need a reviewer with forensic expertise (policy TBD).
+
+## 9. Testing and documentation requirements
+
+- See [TESTING_STRATEGY.md](docs/TESTING_STRATEGY.md). New `VR-` rules need positive and negative tests.
+- Behaviour changes must update the relevant knowledge document in the same PR.
+- Research-dependent code must cite the `VF-` finding it relies on.
+
+## 10. Responsible handling of forensic data
+
+- Never upload confidential evidence to the repository, issues, discussions, CI logs or third-party services (including AI assistants).
+- When reporting a bug found in casework, reproduce it with synthetic data first; share only the synthetic reproduction.
+- Strip or replace identifiers in logs and screenshots.
+- Report suspected data leaks to maintainers privately (contact method TBD).
+- Follow your jurisdiction's laws and your organisation's policies on evidence handling.
+
+## 11. Issue templates (Proposed)
+
+| Template | Use |
+|---|---|
+| Bug report | Defects, with synthetic reproduction |
+| Research question | New `RQ` |
+| Experiment protocol | New `EXP` |
+| Validation report | Independent reproduction results (findings only, no data) |
+| New tool integration | Propose a tool adapter |
+| New application plugin | Propose an application |
+| Documentation | Corrections and improvements |
