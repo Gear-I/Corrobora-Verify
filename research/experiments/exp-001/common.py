@@ -25,6 +25,16 @@ MODES = {
     "rw": "mode=rw",
 }
 
+REPEATS = 3
+CONDITION_CASES = ("S02", "S03", "S09")
+# Folder names for the path conditions. "%25" would turn into "%" if decoded twice.
+CONDITIONS = {
+    "special_text": "späce Ünicode 測試",
+    "uri_characters": "a#b 100%25 c",
+    "reference_read_only": "ref-ro",
+    "analysis_read_only": "ana-ro",
+}
+
 Row = list[Any]  # [id, marker, sha256 of the padding text]
 FileStates = dict[str, dict[str, Any]]
 

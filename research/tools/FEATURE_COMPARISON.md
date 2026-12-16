@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.1.0 |
+| Document version | 0.1.1 |
 | Status | Draft — for review and approval |
 | Last updated | 2026-12-16 |
 | Project phase | Phase 0: Research and Feasibility |
@@ -59,8 +59,8 @@ Unknown cells are the work list for the pilot comparison proposed in the [Phase 
 
 ## 4. Implications
 
-1. **ALEAPP matching will need composite keys** (chat, direction, time, text) until identifiers are exported. Pairing it with a tool that has identifiers shows how often composite matching is ambiguous.
-2. **Second precision limits matching.** Several messages in one chat can share a second, so such matches must be able to come out as ambiguous.
+1. **ALEAPP matching will need composite identity keys** (conversation, direction, sender and text hash) until identifiers are exported. Under [VR-MATCH-03](../../docs/VALIDATION_RULES.md), that is a match only if text is present and there is exactly one candidate on each side; otherwise the result is ambiguous. Time never establishes a match (DEC-A-009). Pairing ALEAPP with a tool that has identifiers shows how often composite matching is ambiguous.
+2. **Second precision limits what time can add.** Times are compared after matching, and may support candidate pairings for manual review (VR-MATCH-04). Several messages in one chat can share a second, so time often cannot separate candidates.
 3. **Counts are not comparable without definitions.** Tools differ on system rows, calls and channels, so reconcile by record category before comparing totals.
 
 ## 5. Change history
@@ -68,3 +68,4 @@ Unknown cells are the work list for the pilot comparison proposed in the [Phase 
 | Date | Change |
 |---|---|
 | 2026-12-16 | Initial comparison. |
+| 2026-12-16 | v0.1.1: matching guidance corrected to agree with DEC-A-009. |

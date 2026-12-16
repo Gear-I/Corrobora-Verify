@@ -11,13 +11,23 @@ from __future__ import annotations
 
 import json
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
 sys.dont_write_bytecode = True  # Before local imports: keeps caches out of the repository.
 
-from common import error_names, read_cleanly, sha256_file  # noqa: E402
+from common import (  # noqa: E402
+    CONDITION_CASES,
+    CONDITIONS,
+    MODES,
+    REPEATS,
+    error_names,
+    read_cleanly,
+    sha256_file,
+)
+
+CASES = ("S01", "S02", "S03", "S04", "S05", "S06a", "S06b", "S07", "S08", "S09", "S10", "S11", "S12a", "S12b")
 
 # Undamaged databases for which H2 predicts the last committed state.
 H2_CASES = ("S01", "S02", "S03", "S05", "S08", "S10", "S11")
@@ -51,6 +61,8 @@ def load(folder: Path, ev: Evaluation) -> dict[str, Any]:
     if not entries or entries[-1]["kind"] != "end":
         ev.incomplete.append(f"{label}: the run did not finish")
     manifest = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
+    if sorted(manifest) != sorted(CASES):
+        raise ValueError(f"{label}: manifest.json does not list exactly the protocol's cases")
     return {"environment": environment, "label": label, "entries": entries, "manifest": manifest}
 
 
@@ -75,13 +87,48 @@ def check_procedure(entry: dict[str, Any], case: dict[str, Any], where: str, ev:
             ev.notes.append(f"{where}: predicted warnings {case['predicted_warnings']}, got {warnings}")
 
 
+def expected_runs() -> Counter[tuple[str, str, str, str, int]]:
+    """Every result the protocol requires, as (kind, case, mode, condition, repeat)."""
+    procedures = [(case, "plain") for case in CASES]
+    procedures += [(case, condition) for condition in CONDITIONS for case in CONDITION_CASES]
+    expected: Counter[tuple[str, str, str, str, int]] = Counter()
+    for repeat in range(1, REPEATS + 1):
+        for case, condition in procedures:
+            expected["procedure", case, "P", condition, repeat] += 1
+            for mode in ("ro", "immutable"):
+                expected["procedure_open", case, mode, condition, repeat] += 1
+        for case in CASES:
+            for mode in MODES:
+                expected["single", case, mode, "plain", repeat] += 1
+    return expected
+
+
+def check_coverage(data: dict[str, Any], ev: Evaluation) -> None:
+    found = Counter(
+        (e["kind"], e["case"], e.get("mode", "P"), e["condition"], e["repeat"])
+        for e in data["entries"]
+        # Procedure P opens with mode=rw only when a journal has to be rolled back.
+        if e["kind"] != "end" and not (e["kind"] == "procedure_open" and e["mode"] == "rw")
+    )
+    expected = expected_runs()
+    for title, difference in (("missing", expected - found), ("unexpected or repeated", found - expected)):
+        if difference:
+            examples = "; ".join(" ".join(map(str, key)) for key in sorted(difference)[:3])
+            ev.incomplete.append(f"{data['label']}: {difference.total()} results {title}, for example {examples}")
+
+
+def check_immutable(entry: dict[str, Any], case: dict[str, Any], where: str, ev: Evaluation) -> None:
+    ev.test("H3", not entry["file_changes"], f"{where}: {entry['file_changes']}")
+    if case["main_view"] is not None:
+        ev.test("H3", entry["outcome"]["rows"] == case["main_view"],
+                f"{where}: rows differ from the main file's content")
+
+
 def check_single(entry: dict[str, Any], case: dict[str, Any], where: str, ev: Evaluation) -> None:
     name, mode, rows = entry["case"], entry["mode"], entry["outcome"]["rows"]
     ev.test("H1", not entry["source_changes"], f"{where}: {entry['source_changes']}")
     if mode == "immutable":
-        ev.test("H3", not entry["file_changes"], f"{where}: {entry['file_changes']}")
-        if case["main_view"] is not None:
-            ev.test("H3", rows == case["main_view"], f"{where}: rows differ from the main file's content")
+        check_immutable(entry, case, where, ev)
     elif mode == "ro":
         if name in H2_CASES:
             ev.test("H2", rows == case["truth"] and read_cleanly(entry), f"{where}: differs from the last commit")
@@ -98,14 +145,19 @@ def signature(entry: dict[str, Any]) -> str:
 
 def check_environment(data: dict[str, Any], ev: Evaluation) -> dict[tuple[str, ...], str]:
     label = data["label"]
+    check_coverage(data, ev)
     groups: dict[tuple[str, ...], set[str]] = defaultdict(set)
     control_changed: list[bool] = []
     for entry in data["entries"]:
-        if entry["kind"] not in ("procedure", "single"):
+        if entry["kind"] == "end":
             continue
         mode = entry.get("mode", "P")
         where = f"{label} {entry['run_id']} {entry['case']} {mode} {entry['condition']}"
         case = data["manifest"][entry["case"]]
+        if entry["kind"] == "procedure_open":
+            if mode == "immutable":
+                check_immutable(entry, case, f"{where} (inside Procedure P)", ev)
+            continue
         if entry["kind"] == "procedure":
             check_procedure(entry, case, where, ev)
         else:

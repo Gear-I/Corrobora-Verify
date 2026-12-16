@@ -27,7 +27,10 @@ sys.dont_write_bytecode = True  # Before local imports: keeps caches out of the 
 
 from build_cases import build_all  # noqa: E402
 from common import (  # noqa: E402
+    CONDITION_CASES,
+    CONDITIONS,
     MODES,
+    REPEATS,
     SCRIPT_DIR,
     ExperimentError,
     copy_set,
@@ -39,16 +42,6 @@ from common import (  # noqa: E402
 )
 from procedure_p import run_procedure  # noqa: E402
 
-REPEATS = 3
-CONDITION_CASES = ("S02", "S03", "S09")
-# Folder names for the path conditions. "%25" would turn into "%" if decoded twice.
-CONDITIONS = {
-    "special_text": "späce Ünicode 測試",
-    "uri_characters": "a#b 100%25 c",
-    "reference_read_only": "ref-ro",
-    "analysis_read_only": "ana-ro",
-}
-
 
 class IntegrityFailure(Exception):
     """A source or reference file changed. The protocol says to stop."""
@@ -56,6 +49,15 @@ class IntegrityFailure(Exception):
 
 def now() -> str:
     return datetime.now(UTC).isoformat()
+
+
+def script_state() -> dict[str, str]:
+    """Everything in the script folder except Python's caches, which do no harm."""
+    return {
+        p.name: sha256_file(p) if p.is_file() else "folder"
+        for p in sorted(SCRIPT_DIR.iterdir())
+        if p.name != "__pycache__"
+    }
 
 
 def environment(label: str, operator: str, file_system: str) -> dict[str, Any]:
@@ -139,10 +141,9 @@ def prepare_work_folder(work: Path) -> None:
 
 
 def run(work: Path, label: str, operator: str, file_system: str) -> None:
-    prepare_work_folder(work)
     results = work / "results"
     write_json(results / "environment.json", environment(label, operator, file_system))
-    scripts_before = folder_state(SCRIPT_DIR)
+    scripts_before = script_state()
 
     print("Building fabricated databases ...", flush=True)
     cases = list(build_all(work))
@@ -162,7 +163,7 @@ def run(work: Path, label: str, operator: str, file_system: str) -> None:
                     runner.procedure(case, condition, repeat)
         runner.record({"kind": "end", "runs": runner.count})
 
-    if describe_changes(scripts_before, folder_state(SCRIPT_DIR)):
+    if script_state() != scripts_before:
         raise ExperimentError("Files in the script folder changed during the run.")
 
 
@@ -180,7 +181,10 @@ def main() -> int:
 
     work = args.work.resolve()
     code = 0
+    prepared = False  # A folder that was refused must be left exactly as it was.
     try:
+        prepare_work_folder(work)
+        prepared = True
         run(work, args.label, args.operator, args.file_system)
     except IntegrityFailure as error:
         print(f"STOPPED, a protected file changed: {error}", file=sys.stderr)
@@ -190,7 +194,7 @@ def main() -> int:
         code = 2
 
     log = work / "results" / "results.jsonl"
-    if log.exists():
+    if prepared and log.exists():
         digest = sha256_file(log)
         (work / "results" / "results.sha256").write_text(f"{digest}  results.jsonl\n", encoding="utf-8")
         print(f"Results: {log}\nSHA-256: {digest}")
