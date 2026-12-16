@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.4.0 |
+| Document version | 0.5.0 |
 | Status | Draft — for review and approval |
 | Last updated | 2026-12-16 |
 | Project phase | Phase 0: Research and Feasibility |
@@ -26,7 +26,7 @@ If either fails, the fallback is still useful: a public set of regression cases 
 | Read literature, guidance and specifications | Systematic review |
 | Read tool documentation and source code at recorded commits | Ran any forensic tool |
 | Collected reported WhatsApp structures | Examined any WhatsApp database |
-| One exploratory check on a fabricated SQLite database | Formal experiment EXP-001, or any test on Linux |
+| One exploratory check on a fabricated SQLite database; EXP-001 on Windows and Linux | Any independent reproduction |
 | Reviewed open-source licences | Legal review; commercial licence agreements |
 
 There are still **no verified findings**. In validation terms this is document and code review only.
@@ -85,7 +85,7 @@ The [knowledge audit](../docs/KNOWLEDGE_AUDIT.md) lists 44 issues, 3 of them cri
 | Viable dataset path documented | Met for schema research; image terms unconfirmed |
 | Licence decision | Met (DEC-A-012) |
 | Dataset production plan | Not met; no owner or equipment list |
-| Safe read-only SQLite procedure verified | Not met; [EXP-001 protocol](experiments/EXP-001_PROTOCOL.md) approved, not run |
+| Safe read-only SQLite procedure verified | Not met; EXP-001 run on Windows and Linux, not reproduced ([results](experiments/EXP-001_RESULTS.md)) |
 
 **M0 is not complete, so Phase 1 should not start.**
 
@@ -110,7 +110,7 @@ D-01 to D-14, DEC-O-001, DEC-O-004, DEC-O-005 and the revisions in section 4.
 - [ ] Knowledge set updated accordingly, with no contradiction left on licence, matching or evidence copies.
 
 ### T2 — Run EXP-001, safe SQLite access
-*[Protocol](experiments/EXP-001_PROTOCOL.md) approved and scripts written. Running them needs approval.*
+*[Protocol](experiments/EXP-001_PROTOCOL.md) approved. Run on Windows and Linux. Open: the S07 decision and independent reproduction ([results](experiments/EXP-001_RESULTS.md)).*
 - [ ] Written protocol exists before the run.
 - [ ] Fabricated databases cover: WAL with and without `-shm`, rollback journal, empty WAL, damaged WAL, read-only folder, path with spaces.
 - [ ] Run on Windows and Linux, at least three times each, with Python and SQLite versions recorded.
@@ -165,3 +165,4 @@ Running the experiment scripts in T2, installing the tools for T4 in an isolated
 | 2026-12-16 | v0.2.0: recorded approved decisions and the EXP-001 draft. |
 | 2026-12-16 | v0.3.0: EXP-001 protocol approved and scripts written. |
 | 2026-12-16 | v0.4.0: updated decision status and file locations. |
+| 2026-12-16 | v0.5.0: recorded the EXP-001 runs on Windows and Linux. |

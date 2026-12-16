@@ -2,7 +2,7 @@
 
 Research scripts for the [EXP-001 protocol](../EXP-001_PROTOCOL.md). They are not application code.
 
-**Status: written, never run.** They have been checked for syntax, types and style only. The first run may reveal faults in the scripts themselves.
+**Status: run on Windows and Linux with Python 3.11 and 3.14.** See the [results](../EXP-001_RESULTS.md). The scripts were fixed after those runs, which used commit `81a746a`. Their hashes are recorded with each run, so use one version for a whole set of runs.
 
 ## Safety
 
@@ -33,7 +33,7 @@ py -3.11 run_experiment.py --work C:\exp001\e1-py311 --label E1-py311 --operator
 On Linux, use a folder on the Linux file system and not under `/mnt`:
 
 ```bash
-python3 run_experiment.py --work ~/exp001/e2-py312 --label E2-py312 --operator YOUR-HANDLE --file-system ext4
+python3.11 run_experiment.py --work ~/exp001/e2-py311 --label E2-py311 --operator YOUR-HANDLE --file-system ext4
 ```
 
 Exit codes: `0` completed, `2` could not complete, `3` stopped because a source or reference file changed.

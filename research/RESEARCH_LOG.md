@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.2.0 |
+| Document version | 0.3.0 |
 | Status | Active — living document |
 | Last updated | 2026-12-16 |
 | Project phase | Phase 0: Research and Feasibility |
@@ -94,16 +94,17 @@ Based on documentation and source code. No tool was run. Versions and details: [
 
 | ID | Title | RQ | Dataset | Status | Result | Reproduced? |
 |---|---|---|---|---|---|---|
-| EXP-001 | Safe SQLite access using disposable copies ([protocol](experiments/EXP-001_PROTOCOL.md)) | RQ-003 | Fabricated test DBs | Protocol approved and [scripts](experiments/exp-001/README.md) written; not run | — | — |
+| EXP-001 | Safe SQLite access using disposable copies ([protocol](experiments/EXP-001_PROTOCOL.md)) | RQ-003 | Fabricated test DBs | Run on Windows and Linux | Needs review: H1–H4 and H6 hold; H5 has exceptions in S07 ([results](experiments/EXP-001_RESULTS.md)) | No |
 | EXP-002 | Timestamp encoding verification on an authorized/synthetic WhatsApp dataset | RQ-004 | TBD | Planned | — | — |
 
 ### 4.1 Preliminary observations
 
-These are exploratory and have not been reproduced under a written protocol. They are not verified findings.
+These are exploratory, or come from an experiment that has not been independently reproduced. They are not verified findings.
 
 | Date | Observation | Environment | Related |
 |---|---|---|---|
 | 2026-12-16 | On one fabricated WAL-mode database, `mode=ro` returned current data but changed or created sidecar files. `immutable=1` changed nothing but missed 5 WAL-only rows and showed a deleted row as live. Details in [TECHNICAL_FEASIBILITY.md](feasibility/TECHNICAL_FEASIBILITY.md#32-preliminary-check). | Windows 11, Python 3.14.6, SQLite 3.50.4 | RQ-003, HYP-005, EXP-001 |
+| 2026-12-16 | SQLite combined a fabricated database with a WAL from a different one: 16 of 44 returned rows were foreign, with no error and a clean `quick_check`. Details in [EXP-001 results](experiments/EXP-001_RESULTS.md#3-main-result-a-wal-from-another-database). | Windows 11 and Ubuntu 24.04, Python 3.11 and 3.14 | RQ-010, EXP-001 (S07) |
 
 ### 4.2 Dataset register
 
@@ -168,13 +169,13 @@ Priorities and blockers for RQ-010 to RQ-019 are for the maintainer to set.
 |---|---|---|
 | RQ-001 | Scoping review and overlap analysis done | Read RVEF, the Chae protocol and Argus; maintainer decision |
 | RQ-002 | Public images and generation methods listed | Image terms; legal review of scripted activity |
-| RQ-003 | Preliminary observation; EXP-001 protocol approved, scripts written | Approval to run, then runs on Windows and Linux |
+| RQ-003 | EXP-001 run on Windows and Linux | Maintainer decision on S07; independent reproduction |
 | RQ-004, RQ-005 | Reported encodings collected | EXP-002; pilot comparison |
 | RQ-006 | LEAPP does not export message identifiers; WAInsight and WhatsApp-Chat-Exporter do (source code) | Confirm by running the tools |
 | RQ-007 | Conflicting reports collected | Scripted deletion tests |
 | RQ-008 | Open-source licences reviewed | Commercial licence agreements |
 | RQ-009 | Not studied | — |
-| RQ-010 | WAL format reviewed; EXP-001 case S07 tests a foreign WAL | EXP-001 results |
+| RQ-010 | Frame checks and `quick_check` did not detect a foreign WAL (EXP-001, S07) | Study other detection methods |
 | RQ-012 | Candidate settings listed in [TECHNICAL_FEASIBILITY.md](feasibility/TECHNICAL_FEASIBILITY.md#34-hostile-input) | Test on the supported Python versions |
 | RQ-017 | ALEAPP counts system and call rows among messages (source code) | Pilot comparison |
 | RQ-011, RQ-013 to RQ-016, RQ-018, RQ-019 | Added 2026-12-16 | Not started |
@@ -195,3 +196,4 @@ Citation style: TBD (APA or IEEE).
 |---|---|
 | 2026-12-16 | Log created with initial hypotheses and research questions. |
 | 2026-12-16 | v0.2.0: added LIT-001 to LIT-023, overlap analysis, one preliminary observation, HYP-006 to HYP-010, RQ-010 to RQ-019 (DEC-A-020) and research question progress. EXP-001 protocol approved and scripts written, not run. No verified findings added. |
+| 2026-12-16 | v0.3.0: recorded the EXP-001 runs on Windows and Linux. No verified findings added. |

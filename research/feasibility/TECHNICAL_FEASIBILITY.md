@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.2.0 |
+| Document version | 0.2.1 |
 | Status | Draft — for review and approval |
 | Last updated | 2026-12-16 |
 | Project phase | Phase 0: Research and Feasibility |
@@ -58,7 +58,7 @@ This is one platform and one database layout. It is **not** EXP-001 and not a ve
 
 ### 3.3 Proposed procedure
 
-The full version is in the [EXP-001 protocol](../experiments/EXP-001_PROTOCOL.md), drafted but not run.
+The full version is in the [EXP-001 protocol](../experiments/EXP-001_PROTOCOL.md), run on Windows and Linux ([results](../experiments/EXP-001_RESULTS.md)).
 
 1. Hash the database and every sidecar file as received.
 2. Copy them together to a reference copy and verify the hashes.

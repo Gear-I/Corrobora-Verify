@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.2.0 |
-| Status | **Protocol approved 2026-12-16. Scripts written. Not approved to run. Not run.** |
+| Document version | 0.4.0 |
+| Status | **Approved 2026-12-16. Run on Windows and Linux; not independently reproduced.** See [results](EXP-001_RESULTS.md). |
 | Last updated | 2026-12-16 |
 | Project phase | Phase 0: Research and Feasibility |
 | Related | [RESEARCH_LOG.md](../RESEARCH_LOG.md) · [DECISIONS.md](../../docs/DECISIONS.md) · [TECHNICAL_FEASIBILITY.md](../feasibility/TECHNICAL_FEASIBILITY.md#3-safe-sqlite-access) |
@@ -101,7 +101,7 @@ A database that fails its check is rebuilt, and the failure is recorded.
 | ID | System | File system | Python |
 |---|---|---|---|
 | E1 | Windows 11 | NTFS | 3.11 and the newest stable version |
-| E2 | Linux (distribution TBD) | ext4 | 3.11 and the newest stable version |
+| E2 | Ubuntu 24.04 under WSL 2 | ext4 | 3.11 and the newest stable version |
 
 - Record for each: OS build, Python version, `sqlite3.sqlite_version`, `PRAGMA compile_options` and file system.
 - If Linux runs under WSL, use its own file system, not a mounted Windows drive, because file locking may differ.
@@ -162,16 +162,17 @@ A supported result would be validation on fabricated data only.
 
 ## 10. Reproduction
 
-Someone other than the original operator repeats the experiment from this document and the published scripts. Only then can a verified finding (VF) be recorded. Operator: TBD. Reproducer: TBD.
+Someone other than the original operator repeats the experiment from this document and the published scripts. Only then can a verified finding (VF) be recorded. Operator: Gear-I. Reproducer: TBD.
 
 ## 11. Before this can run
 
 - [x] Maintainer approves this protocol (2026-12-16).
 - [x] Maintainer approves writing the [scripts](exp-001/README.md) (2026-12-16).
-- [ ] Maintainer approves running them.
-- [ ] Linux system chosen. Ubuntu 24.04 under WSL, on ext4, is available on the maintainer's computer.
-- [ ] Python versions settled. Windows has 3.11 and 3.14. That Ubuntu system has only 3.12, so either 3.11 and a newer version are installed there or section 5 is amended.
-- [ ] Operator and reproducer are named.
+- [x] Maintainer approves running them (run by the maintainer on Windows, 2026-12-16).
+- [x] Linux system chosen: Ubuntu 24.04 under WSL 2, on ext4.
+- [x] Python versions settled: 3.11 and 3.14 on both systems, installed separately on Linux with the maintainer's approval.
+- [x] Operator named: Gear-I.
+- [ ] Reproducer named.
 
 Sources used for the predictions, read 2026-12-16: SQLite [WAL](https://www.sqlite.org/wal.html), [URI filenames](https://www.sqlite.org/uri.html), [file format](https://www.sqlite.org/fileformat2.html), [WAL index format](https://www.sqlite.org/walformat.html), [locking and hot journals](https://www.sqlite.org/lockingv3.html), [result codes](https://www.sqlite.org/rescode.html).
 
@@ -181,6 +182,8 @@ Sources used for the predictions, read 2026-12-16: SQLite [WAL](https://www.sqli
 |---|---|
 | 2026-12-16 | Initial draft. |
 | 2026-12-16 | v0.2.0: protocol approved; scripts written. Clarifications below added **before any run**. |
+| 2026-12-16 | v0.3.0: status and operator updated after the Windows runs. No change to the procedure, hypotheses or predictions. |
+| 2026-12-16 | v0.4.0: Linux system recorded. **Changed after seeing results:** the evaluator now checks that no result is missing, and applies H3 to the immutable opens inside Procedure P; the runner no longer touches a refused folder and ignores Python caches. Procedure, hypotheses and predictions unchanged. See [results](EXP-001_RESULTS.md#5-script-fixes-after-the-runs). |
 
 ### Clarifications made while writing the scripts
 

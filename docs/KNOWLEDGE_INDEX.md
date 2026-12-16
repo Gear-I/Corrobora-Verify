@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.2.0 |
+| Document version | 0.3.0 |
 | Status | Draft — for review and approval |
 | Last updated | 2026-12-16 |
 | Project phase | Phase 0: Research and Feasibility |
@@ -60,7 +60,8 @@ These record research carried out in Phase 0. They are drafts, contain no verifi
 | [TECHNICAL_FEASIBILITY.md](../research/feasibility/TECHNICAL_FEASIBILITY.md) | Feasibility by component, with the preliminary WAL check |
 | [LICENSING_ANALYSIS.md](../research/feasibility/LICENSING_ANALYSIS.md) | Tool, dataset and WhatsApp terms |
 | [RISK_REGISTER.md](../research/feasibility/RISK_REGISTER.md) | Forensic, technical, project and legal risks |
-| [EXP-001_PROTOCOL.md](../research/experiments/EXP-001_PROTOCOL.md) | Approved protocol for safe SQLite access, with [scripts](../research/experiments/exp-001/README.md); not yet run |
+| [EXP-001_PROTOCOL.md](../research/experiments/EXP-001_PROTOCOL.md) | Approved protocol for safe SQLite access, with [scripts](../research/experiments/exp-001/README.md) |
+| [EXP-001_RESULTS.md](../research/experiments/EXP-001_RESULTS.md) | Results on Windows and Linux; one open limit, not independently reproduced |
 | [DATASET_INVENTORY.md](../research/datasets/DATASET_INVENTORY.md) | Candidate datasets and generation methods |
 | [Android ARTIFACT_RESEARCH.md](../research/whatsapp/android/ARTIFACT_RESEARCH.md) | Reported WhatsApp Android structures |
 | [iOS ARTIFACT_RESEARCH.md](../research/whatsapp/ios/ARTIFACT_RESEARCH.md) | Reported WhatsApp iOS structures |
