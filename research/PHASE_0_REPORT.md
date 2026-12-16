@@ -64,15 +64,15 @@ Details: [gap analysis](feasibility/RESEARCH_GAP_ANALYSIS.md), [technical feasib
 
 ## 5. Consistency of the project documents
 
-The [knowledge audit](../docs/KNOWLEDGE_AUDIT.md) lists 44 issues, 3 of them critical. D-07, D-13, D-14 and the governance part of D-10 are still pending; the other decisions were approved and applied on 2026-12-16. Further points found:
+The [knowledge audit](../docs/KNOWLEDGE_AUDIT.md) lists 44 issues, 3 of them critical. Only the governance part of D-10 is still pending; the other decisions were approved on 2026-12-16 and applied to the documents. Further points found:
 
 | # | Issue | Suggested fix |
 |---|---|---|
 | 1 | The repository has an MIT licence, but DEC-O-001 and CONTRIBUTING say none is chosen. | Fixed: MIT confirmed (DEC-A-012). |
-| 2 | Local documents were in `Corrobora-Verify-Project-Knowledge/`, while plans refer to `docs/` and `research/`. | Fixed: PR #1 set up `docs/`, and this work now follows it. DEC-O-004 can be closed. |
+| 2 | Local documents were in `Corrobora-Verify-Project-Knowledge/`, while plans refer to `docs/` and `research/`. | Fixed: PR #1 set up `docs/`, and this work now follows it. DEC-O-004 is closed (DEC-A-025). |
 | 3 | Every document is still a draft. | Maintainer approval. |
 | 4 | The phase is called "Phase 0B" in the request, but ROADMAP defines only Phase 0. | Define or drop the sub-phase. |
-| 5 | ARCHITECTURE places experiments in `docs/research/`; this work is in `research/`. | Choose one. |
+| 5 | ARCHITECTURE places experiments in `docs/research/`; this work is in `research/`. | Fixed: research documents live in `research/` (DEC-A-025). |
 | 6 | KNOWLEDGE_AUDIT was missing from the index. | Added in index v0.2.0. |
 
 ## 6. M0 status
