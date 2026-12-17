@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.8.0 |
+| Document version | 0.8.1 |
 | Status | Draft — for review and approval |
 | Last updated | 2026-12-16 |
 | Project phase | Phase 0: Research and Feasibility |
@@ -25,11 +25,11 @@ If either fails, the fallback is still useful: a public set of regression cases 
 |---|---|
 | Read literature, guidance and specifications | Systematic review |
 | Read tool documentation and source code at recorded commits | Ran any forensic tool |
-| Collected reported WhatsApp structures | Examined any WhatsApp database |
+| Collected reported WhatsApp structures; inventoried the WhatsApp databases of one public Android image ([DS-002](datasets/DS-002_INVENTORY.md)) | Examined an iOS WhatsApp database, or a second Android image |
 | One exploratory check on a fabricated SQLite database; EXP-001 on Windows and Linux | Any independent reproduction |
 | Reviewed open-source licences | Legal review; commercial licence agreements |
 
-There are still **no verified findings**. In validation terms this is document and code review only.
+There are still **no verified findings**. In validation terms this is document and code review, one experiment on fabricated data, and one unreproduced run on a public image. No forensic tool has been run.
 
 ## 3. Main conclusions
 
@@ -171,3 +171,4 @@ Running the experiment scripts in T2, installing the tools for T4 in an isolated
 | 2026-12-16 | v0.6.0: S07 accepted as a documented limit. |
 | 2026-12-16 | v0.7.0: recorded DEC-A-022 to DEC-A-029. |
 | 2026-12-16 | v0.8.0: T3 completed. |
+| 2026-12-16 | v0.8.1: section 2 updated for DS-002. |
