@@ -1,5 +1,12 @@
 # Corrobora Verify
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-on-white.png">
+    <img src="docs/assets/logo.png" alt="Corrobora Verify logo" width="480">
+  </picture>
+</p>
+
 An open-source framework that reconciles digital forensic tool reports and explains their differences. It is designed to compare the reports, independently examine the underlying evidence, classify discrepancies and provide reproducible, evidence-based explanations.
 
 The initial focus is WhatsApp artifacts on Android and iOS. The architecture is modular so that support for more applications, forensic artifacts and forensic tools can be added later.
