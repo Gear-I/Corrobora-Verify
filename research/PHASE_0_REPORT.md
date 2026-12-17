@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.7.0 |
+| Document version | 0.8.0 |
 | Status | Draft — for review and approval |
 | Last updated | 2026-12-16 |
 | Project phase | Phase 0: Research and Feasibility |
@@ -82,7 +82,7 @@ The [knowledge audit](../docs/KNOWLEDGE_AUDIT.md) lists 44 issues, 3 of them cri
 | Knowledge documents approved | Not met; maintainer decision |
 | Literature review logged | Met as a scoping review; three close sources still to read |
 | Overlap analysis and go/no-go recorded | Analysis done; go/no-go not yet recorded |
-| Viable dataset path documented | Met for schema research; image terms unconfirmed |
+| Viable dataset path documented | Met for schema research ([DS-002](datasets/DS-002_INVENTORY.md)) |
 | Licence decision | Met (DEC-A-012) |
 | Dataset production plan | Not met; no owner or equipment list |
 | Safe read-only SQLite procedure verified | Not met; EXP-001 run on Windows and Linux, not reproduced ([results](experiments/EXP-001_RESULTS.md)) |
@@ -119,10 +119,12 @@ D-01 to D-14, DEC-O-001, DEC-O-004, DEC-O-005 and the revisions in section 4.
 - [ ] One other person repeats it before it becomes a verified finding.
 
 ### T3 — Prepare one public Android image
-- [ ] Terms confirmed and recorded.
-- [ ] Published MD5 matched, and SHA-256 recorded on receipt.
-- [ ] Image stored outside the repository, read-only.
-- [ ] Schema inventory contains structure and counts only, with no message content.
+- [x] Terms confirmed and recorded.
+- [x] Published MD5 matched, and SHA-256 recorded on receipt.
+- [x] Image stored outside the repository, read-only.
+- [x] Schema inventory contains structure and counts only, with no message content.
+
+**Status:** done. See the [DS-002 schema inventory](datasets/DS-002_INVENTORY.md). It holds 230 message rows, so T4 compares all of them.
 
 ### T4 — Manual pilot comparison
 Run pinned versions of ALEAPP and one tool that keeps message ids on the same copy from T3. Depends on T2 and T3.
@@ -168,3 +170,4 @@ Running the experiment scripts in T2, installing the tools for T4 in an isolated
 | 2026-12-16 | v0.5.0: recorded the EXP-001 runs on Windows and Linux. |
 | 2026-12-16 | v0.6.0: S07 accepted as a documented limit. |
 | 2026-12-16 | v0.7.0: recorded DEC-A-022 to DEC-A-029. |
+| 2026-12-16 | v0.8.0: T3 completed. |

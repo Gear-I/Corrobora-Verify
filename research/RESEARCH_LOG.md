@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.4.0 |
+| Document version | 0.5.0 |
 | Status | Active — living document |
 | Last updated | 2026-12-16 |
 | Project phase | Phase 0: Research and Feasibility |
@@ -105,14 +105,17 @@ These are exploratory, or come from an experiment that has not been independentl
 |---|---|---|---|
 | 2026-12-16 | On one fabricated WAL-mode database, `mode=ro` returned current data but changed or created sidecar files. `immutable=1` changed nothing but missed 5 WAL-only rows and showed a deleted row as live. Details in [TECHNICAL_FEASIBILITY.md](feasibility/TECHNICAL_FEASIBILITY.md#32-preliminary-check). | Windows 11, Python 3.14.6, SQLite 3.50.4 | RQ-003, HYP-005, EXP-001 |
 | 2026-12-16 | SQLite combined a fabricated database with a WAL from a different one: 16 of 44 returned rows were foreign, with no error and a clean `quick_check`. Details in [EXP-001 results](experiments/EXP-001_RESULTS.md#3-main-result-a-wal-from-another-database). | Windows 11 and Ubuntu 24.04, Python 3.11 and 3.14 | RQ-010, EXP-001 (S07) |
+| 2026-12-16 | On DS-002, 7 of 17 WhatsApp databases had no tables unless the WAL was read. The WAL changed no row of `message`. Details in the [inventory](datasets/DS-002_INVENTORY.md#4-databases). | Windows 11, Python 3.14.6, SQLite 3.50.4 | HYP-005, RQ-003 |
+| 2026-12-16 | On DS-002, 165 of 230 rows in `message` were system entries, and ALEAPP's published row counts include them. Details in the [inventory](datasets/DS-002_INVENTORY.md#5-msgstoredb). | As above | HYP-001, RQ-017 |
 
 ### 4.2 Dataset register
 
 | ID | Description | Method | Status |
 |---|---|---|---|
 | DS-001 | TBD — first scripted WhatsApp dataset | A (scripted real-app activity) | Planning; depends on RQ-002 |
+| DS-002 | Public Android 14 image, Pixel 7a, WhatsApp 2.24.14.81 ([details](datasets/DATASET_INVENTORY.md#5-selected-image-ds-002)) | Public device image with a partial activity log | Verified against published hashes; [inventoried](datasets/DS-002_INVENTORY.md) |
 
-Candidate public datasets, none downloaded yet, are listed in the [dataset inventory](datasets/DATASET_INVENTORY.md).
+Other candidate public datasets are listed in the [dataset inventory](datasets/DATASET_INVENTORY.md).
 
 ## 5. Verified findings
 
@@ -133,7 +136,7 @@ A finding moves here only after its experiment is complete and reproduced per [R
 | HYP-005 | Records present only in a WAL file may be absent from reports of tools that do not process WAL content. | General SQLite forensic knowledge | Controlled experiment with uncheckpointed WAL | Open; see section 4.1 |
 | HYP-006 | Autopsy's native WhatsApp module returns no messages on databases that have only the modern `message` table. | Source code at `cb3dacd` | Run on a fabricated and a public modern database | Open |
 | HYP-007 | WAInsight misses WAL-only records unless the WAL was merged beforehand. | Source code at `12b63b7` uses `immutable=1` | Fabricated database with uncheckpointed WAL | Open |
-| HYP-008 | Chat, message identifier and direction together identify a WhatsApp message uniquely within one database. | Tool source code and practitioner reports | Uniqueness check on public images | Open |
+| HYP-008 | Chat, message identifier and direction together identify a WhatsApp message uniquely within one database. | Tool source code and practitioner reports | Uniqueness check on public images | Open; held on DS-002 (230 rows) |
 | HYP-009 | iOS `ZSTANZAID` equals Android `key_id` for the same message. | Similar reported roles; no direct evidence found | Same conversation acquired from both phones | Open |
 | HYP-010 | Treating LID and phone-number chats separately or together changes conversation counts between tools. | ALEAPP notes on one public image | Compare tools on that image | Open |
 
@@ -168,7 +171,7 @@ Priorities and blockers for RQ-010 to RQ-019 are for the maintainer to set.
 | ID | Progress | Still needed |
 |---|---|---|
 | RQ-001 | Scoping review and overlap analysis done | Read RVEF, the Chae protocol and Argus; maintainer decision |
-| RQ-002 | Public images and generation methods listed | Image terms; legal review of scripted activity |
+| RQ-002 | Public images and generation methods listed; terms checked for DS-002 | Terms of the Cellebrite images; legal review of scripted activity |
 | RQ-003 | EXP-001 run on Windows and Linux | Independent reproduction |
 | RQ-004, RQ-005 | Reported encodings collected | EXP-002; pilot comparison |
 | RQ-006 | LEAPP does not export message identifiers; WAInsight and WhatsApp-Chat-Exporter do (source code) | Confirm by running the tools |
@@ -198,3 +201,4 @@ Citation style: TBD (APA or IEEE).
 | 2026-12-16 | v0.2.0: added LIT-001 to LIT-023, overlap analysis, one preliminary observation, HYP-006 to HYP-010, RQ-010 to RQ-019 (DEC-A-020) and research question progress. EXP-001 protocol approved and scripts written, not run. No verified findings added. |
 | 2026-12-16 | v0.3.0: recorded the EXP-001 runs on Windows and Linux. No verified findings added. |
 | 2026-12-16 | v0.4.0: S07 accepted as a documented limit (DEC-A-021). |
+| 2026-12-16 | v0.5.0: added DS-002 and two preliminary observations. No verified findings added. |

@@ -2,13 +2,13 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.1.0 |
+| Document version | 0.2.0 |
 | Status | Draft — for review and approval |
 | Last updated | 2026-12-16 |
 | Project phase | Phase 0: Research and Feasibility |
 | Related | [iOS research](../ios/ARTIFACT_RESEARCH.md) · [DATASET_INVENTORY.md](../../datasets/DATASET_INVENTORY.md) · [RESEARCH_LOG.md](../../RESEARCH_LOG.md) |
 
-**This project has not examined a WhatsApp database.** Every structure below was reported by someone else and is a hypothesis here until reproduced. Names must not be copied into a plugin from this document. Evidence labels are defined in the [literature review](../../literature/LITERATURE_REVIEW.md#1-evidence-labels).
+**This project has examined the WhatsApp databases of one image, DS-002.** See the [schema inventory](../../datasets/DS-002_INVENTORY.md). Every structure below was reported by someone else and stays a hypothesis here until independently reproduced. Names must not be copied into a plugin from this document. Evidence labels are defined in the [literature review](../../literature/LITERATURE_REVIEW.md#1-evidence-labels).
 
 ## 1. Sources
 
@@ -133,3 +133,4 @@ None has been reproduced by this project. Each is a candidate regression case.
 | Date | Change |
 |---|---|
 | 2026-12-16 | Initial research from published sources and source code. |
+| 2026-12-16 | v0.2.0: linked the first databases examined. |
