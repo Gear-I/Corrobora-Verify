@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.4.0 |
+| Document version | 0.4.1 |
 | Status | Draft — for review and approval |
 | Last updated | 2026-12-16 |
 | Project phase | Phase 0: Research and Feasibility |
@@ -64,6 +64,7 @@ These record research carried out in Phase 0. They are drafts, contain no verifi
 | [EXP-001_PROTOCOL.md](../research/experiments/EXP-001_PROTOCOL.md) | Approved protocol for safe SQLite access, with [scripts](../research/experiments/exp-001/README.md) |
 | [EXP-001_RESULTS.md](../research/experiments/EXP-001_RESULTS.md) | Results on Windows and Linux: supported with limits, not independently reproduced |
 | [DATASET_INVENTORY.md](../research/datasets/DATASET_INVENTORY.md) | Candidate datasets and generation methods |
+| [DS-002_INVENTORY.md](../research/datasets/DS-002_INVENTORY.md) | Structure and counts of the first WhatsApp image examined |
 | [Android ARTIFACT_RESEARCH.md](../research/whatsapp/android/ARTIFACT_RESEARCH.md) | Reported WhatsApp Android structures |
 | [iOS ARTIFACT_RESEARCH.md](../research/whatsapp/ios/ARTIFACT_RESEARCH.md) | Reported WhatsApp iOS structures |
 

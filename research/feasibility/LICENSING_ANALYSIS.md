@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.2.0 |
+| Document version | 0.3.0 |
 | Status | Draft — for review and approval |
 | Last updated | 2026-12-16 |
 | Project phase | Phase 0: Research and Feasibility |
@@ -70,7 +70,7 @@ Other groups' use of automation, including NFI's, does not establish that this p
 
 ## 5. Datasets and privacy
 
-Digital Corpora states CC0 for its original content, with exceptions. Other image hosts state no terms. Permission to download does not imply permission to republish. See the [dataset inventory](../datasets/DATASET_INVENTORY.md#4-where-they-are-hosted).
+Digital Corpora states CC0 for its original content, with exceptions. Josh Hickman states in release posts that the images are freely available for training, education, testing or research; that is a permission, not a formal licence. No terms specific to the Cellebrite CTF images were found. Permission to download does not imply permission to republish. See the [dataset inventory](../datasets/DATASET_INVENTORY.md#4-where-they-are-hosted).
 
 ## 6. Actions
 
@@ -79,7 +79,7 @@ Digital Corpora states CC0 for its original content, with exceptions. Other imag
 | 1 | Confirm the MIT licence and align the documents | Maintainer | Done 2026-12-16 |
 | 2 | Choose sign-off method for contributions | Maintainer | Done 2026-12-16: DCO (DEC-A-018) |
 | 3 | Legal review of scripted WhatsApp activity | Maintainer with adviser | Before class B data |
-| 4 | Confirm terms for the first public image | Researcher | Before pilot |
+| 4 | Confirm terms for the first public image | Researcher | Done 2026-12-16 for [DS-002](../datasets/DATASET_INVENTORY.md#5-selected-image-ds-002) |
 | 5 | Read the DC3 and EUPL-1.2 texts in full | Researcher | Before integration |
 
 ## 7. Change history
@@ -88,3 +88,4 @@ Digital Corpora states CC0 for its original content, with exceptions. Other imag
 |---|---|
 | 2026-12-16 | Initial analysis. |
 | 2026-12-16 | v0.2.0: MIT confirmed. |
+| 2026-12-16 | v0.3.0: terms recorded for the first public image. |
