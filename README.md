@@ -2,8 +2,8 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-on-white.png">
-    <img src="docs/assets/logo.png" alt="Corrobora Verify logo" width="480">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-on-dark.png">
+    <img src="docs/assets/logo-on-white.png" alt="Corrobora Verify logo" width="480">
   </picture>
 </p>
 
