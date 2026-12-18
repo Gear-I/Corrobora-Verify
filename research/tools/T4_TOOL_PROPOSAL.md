@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.2.0 |
-| Status | **Approved** by the maintainer on 2026-12-17: both tools, versions and installation. Network blocking not decided. |
+| Document version | 0.2.1 |
+| Status | **Approved** by the maintainer on 2026-12-17 ([DEC-A-030](../../docs/DECISIONS.md#dec-a-030--tools-for-the-t4-pilot-comparison)): both tools, versions and installation. Network blocking not decided. |
 | Last updated | 2026-12-17 |
 | Project phase | Phase 0: Research and Feasibility |
 | Related | [Phase 0 report, T4](../PHASE_0_REPORT.md#t4--manual-pilot-comparison) · [EXISTING_TOOLS_ANALYSIS.md](EXISTING_TOOLS_ANALYSIS.md) · [FEATURE_COMPARISON.md](FEATURE_COMPARISON.md) · [DS-002 inventory](../datasets/DS-002_INVENTORY.md) |
@@ -124,3 +124,4 @@ Found while installing, for the pilot:
 |---|---|
 | 2026-12-17 | Initial proposal. |
 | 2026-12-17 | v0.2.0: approved by the maintainer; both tools installed. |
+| 2026-12-17 | v0.2.1: linked DEC-A-030. |
