@@ -2,9 +2,9 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.8.1 |
+| Document version | 0.9.0 |
 | Status | Draft — for review and approval |
-| Last updated | 2026-12-16 |
+| Last updated | 2026-12-17 |
 | Project phase | Phase 0: Research and Feasibility |
 | Related | [KNOWLEDGE_INDEX.md](../docs/KNOWLEDGE_INDEX.md) · [ROADMAP.md](../docs/ROADMAP.md) · [DECISIONS.md](../docs/DECISIONS.md) |
 
@@ -128,6 +128,9 @@ D-01 to D-14, DEC-O-001, DEC-O-004, DEC-O-005 and the revisions in section 4.
 
 ### T4 — Manual pilot comparison
 Run pinned versions of ALEAPP and one tool that keeps message ids on the same copy from T3. Depends on T2 and T3.
+
+*Proposed: ALEAPP v2026.5.0 and WhatsApp-Chat-Exporter 0.14.0 ([tool proposal](tools/T4_TOOL_PROPOSAL.md)), approved and installed on 2026-12-17. Not yet run.*
+
 - [ ] At least 100 messages compared by hand, or every message if there are fewer.
 - [ ] Every record in either report is matched, ambiguous or unmatched; totals add up.
 - [ ] Rate of ambiguous matches reported, with and without identifiers.
@@ -172,3 +175,4 @@ Running the experiment scripts in T2, installing the tools for T4 in an isolated
 | 2026-12-16 | v0.7.0: recorded DEC-A-022 to DEC-A-029. |
 | 2026-12-16 | v0.8.0: T3 completed. |
 | 2026-12-16 | v0.8.1: section 2 updated for DS-002. |
+| 2026-12-17 | v0.9.0: T4 tools chosen and installed. |
