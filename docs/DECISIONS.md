@@ -2,9 +2,9 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.4.0 |
+| Document version | 0.5.0 |
 | Status | Active — living document |
-| Last updated | 2026-12-16 |
+| Last updated | 2026-12-17 |
 | Project phase | Phase 0: Research and Feasibility |
 | Related | [ARCHITECTURE.md](ARCHITECTURE.md) · [REQUIREMENTS.md](REQUIREMENTS.md) · [ROADMAP.md](ROADMAP.md) · [CLAUDE.md](../CLAUDE.md) |
 
@@ -212,6 +212,14 @@ Until the numbering question in AUD-010 is settled, newly approved decisions tak
 - Consequences: Imported recovery results are tool output, not independent evidence. They default to "Not current (cause unknown)" (DEC-A-010). Rows that SQLite itself returns from a WAL are normal reading, not recovery, and the limit in DEC-A-021 applies to them.
 - Related: FR-014
 
+### DEC-A-030 — Tools for the T4 pilot comparison
+- Status: Approved (maintainer) · Date: 2026-12-17
+- Decision: The pilot comparison uses ALEAPP v2026.5.0 and WhatsApp-Chat-Exporter 0.14.0, both MIT, installed outside the repository as set out in the [T4 tool proposal](../research/tools/T4_TOOL_PROPOSAL.md).
+- Rationale: WhatsApp-Chat-Exporter was the only candidate found that outputs WhatsApp message identifiers, reads the modern schema and the WAL, and is actively maintained.
+- Alternatives not chosen: chat4n6 (no `key_id` in its output), WAInsight (inactive, ignores the WAL) and Autopsy's native module (legacy schema).
+- Consequences: Covers the pilot only. It does not add either tool to [SUPPORTED_TOOLS.md](SUPPORTED_TOOLS.md) or mark anything validated. Whether to block the network during runs is not decided.
+- Related: DEC-A-013, DEC-A-027, T4
+
 ## 4. Proposed decisions
 
 ### DEC-P-001 — Plugin and adapter protocols as defined in ARCHITECTURE.md
@@ -282,3 +290,4 @@ Audit decision still awaiting the maintainer: the governance part of D-10 (DEC-O
 | 2026-12-16 | v0.2.0: added DEC-A-008 to DEC-A-020 after maintainer approval (audit D-01 to D-06, D-08, D-09, D-10 in part, D-11 and D-12; DEC-O-001; DEC-O-005). Added DEC-O-010. Affected documents updated to match. |
 | 2026-12-16 | v0.3.0: added DEC-A-021 on the S07 limit. |
 | 2026-12-16 | v0.4.0: added DEC-A-022 to DEC-A-029 after maintainer approval (audit D-07, D-13, D-14; DEC-O-004; the remaining proposals in the Phase 0 report). Governance left open. |
+| 2026-12-17 | v0.5.0: added DEC-A-030, the T4 pilot tools. |
