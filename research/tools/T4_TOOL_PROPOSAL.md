@@ -2,13 +2,13 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.2.1 |
+| Document version | 0.3.0 |
 | Status | **Approved** by the maintainer on 2026-12-17 ([DEC-A-030](../../docs/DECISIONS.md#dec-a-030--tools-for-the-t4-pilot-comparison)): both tools, versions and installation. Network blocking not decided. |
-| Last updated | 2026-12-17 |
+| Last updated | 2026-12-19 |
 | Project phase | Phase 0: Research and Feasibility |
 | Related | [Phase 0 report, T4](../PHASE_0_REPORT.md#t4--manual-pilot-comparison) · [EXISTING_TOOLS_ANALYSIS.md](EXISTING_TOOLS_ANALYSIS.md) · [FEATURE_COMPARISON.md](FEATURE_COMPARISON.md) · [DS-002 inventory](../datasets/DS-002_INVENTORY.md) |
 
-This sets out the two tools, exact versions and installation method for the manual pilot comparison (T4, issue #8). Both tools were installed on 2026-12-17 (section 10) but **neither has been run on any data**. Everything else comes from source code at the commits listed and from release pages. Statements about what a tool will output are hypotheses until the pilot runs.
+This sets out the two tools, exact versions and installation method for the manual pilot comparison (T4, issue #8). Both tools were installed on 2026-12-17 (section 10) and run on 2026-12-19; see the [pilot results](T4_PILOT_RESULTS.md). This document is kept as written before the runs. It comes from source code at the commits listed and from release pages, and its statements about output were hypotheses.
 
 ## 1. Recommendation
 
@@ -91,7 +91,7 @@ Disk use is under 1 GB.
 - [x] WhatsApp-Chat-Exporter as the second tool (2026-12-17).
 - [x] The pinned versions in section 3 (2026-12-17).
 - [x] Installing as described in section 6 (2026-12-17).
-- [ ] Whether to block the network during runs. Not decided; nothing was set up.
+- [ ] Whether to block the network during runs. Not decided. The pilot ran without blocking.
 
 Running the pilot also depends on T2's independent reproduction (issue #6) under the Phase 0 report's ordering. The maintainer may choose to run the pilot first and record that it preceded reproduction.
 
@@ -125,3 +125,4 @@ Found while installing, for the pilot:
 | 2026-12-17 | Initial proposal. |
 | 2026-12-17 | v0.2.0: approved by the maintainer; both tools installed. |
 | 2026-12-17 | v0.2.1: linked DEC-A-030. |
+| 2026-12-19 | v0.3.0: linked the pilot results. |
