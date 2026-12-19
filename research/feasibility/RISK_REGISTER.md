@@ -2,9 +2,9 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.2.0 |
+| Document version | 0.3.0 |
 | Status | Draft — for review and approval |
-| Last updated | 2026-12-16 |
+| Last updated | 2026-12-19 |
 | Project phase | Phase 0: Research and Feasibility |
 | Related | [TECHNICAL_FEASIBILITY.md](TECHNICAL_FEASIBILITY.md) · [LICENSING_ANALYSIS.md](LICENSING_ANALYSIS.md) · [KNOWLEDGE_AUDIT.md](../../docs/KNOWLEDGE_AUDIT.md) |
 
@@ -30,7 +30,7 @@ Likelihood and impact are judgements (Low, Medium, High), not measurements. All 
 |---|---|---|---|---|
 | R-09 | WhatsApp schema changes break the plugin or give partial results silently | High | High | Schema fingerprint; reject unknown schemas; strict mode (DEC-P-007) |
 | R-10 | Tool report formats change | High | Medium | Pin versions; detect format; fail visibly |
-| R-11 | Reports without message ids make matching too ambiguous to help | Medium | High | Measure in the pilot; propose ids upstream |
+| R-11 | Reports without message ids make matching too ambiguous to help | High | High | Measured in the [pilot](../tools/T4_PILOT_RESULTS.md#4-matching): 45 of 229 messages matched without ids. Compare each report with the database; propose ids upstream |
 | R-12 | Malicious or corrupt evidence file harms the examiner's machine | Low | High | SQLite hardening, limits, no plugin network access; threat model (D-07) |
 | R-13 | HTML report runs script or leaks data from evidence text | Medium | High | Escape everything; no remote content |
 | R-14 | Architecture grows before one useful comparison exists | High | Medium | Narrow first version; postpone public API |
@@ -65,3 +65,4 @@ R-01, R-02, R-06, R-16 and R-18. The first three are solvable by design and shou
 |---|---|
 | 2026-12-16 | Initial register. |
 | 2026-12-16 | v0.2.0: added R-25 (DEC-A-021). |
+| 2026-12-19 | v0.3.0: R-11 raised to High likelihood after the pilot. |

@@ -2,9 +2,9 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.5.0 |
+| Document version | 0.6.0 |
 | Status | Active — living document |
-| Last updated | 2026-12-16 |
+| Last updated | 2026-12-19 |
 | Project phase | Phase 0: Research and Feasibility |
 | Related | [RESEARCH_METHODOLOGY.md](../docs/RESEARCH_METHODOLOGY.md) · [SUPPORTED_TOOLS.md](../docs/SUPPORTED_TOOLS.md) · [DECISIONS.md](../docs/DECISIONS.md) · [FORENSIC_PRINCIPLES.md](../docs/FORENSIC_PRINCIPLES.md) |
 
@@ -107,6 +107,8 @@ These are exploratory, or come from an experiment that has not been independentl
 | 2026-12-16 | SQLite combined a fabricated database with a WAL from a different one: 16 of 44 returned rows were foreign, with no error and a clean `quick_check`. Details in [EXP-001 results](experiments/EXP-001_RESULTS.md#3-main-result-a-wal-from-another-database). | Windows 11 and Ubuntu 24.04, Python 3.11 and 3.14 | RQ-010, EXP-001 (S07) |
 | 2026-12-16 | On DS-002, 7 of 17 WhatsApp databases had no tables unless the WAL was read. The WAL changed no row of `message`. Details in the [inventory](datasets/DS-002_INVENTORY.md#4-databases). | Windows 11, Python 3.14.6, SQLite 3.50.4 | HYP-005, RQ-003 |
 | 2026-12-16 | On DS-002, 165 of 230 rows in `message` were system entries, and ALEAPP's published row counts include them. Details in the [inventory](datasets/DS-002_INVENTORY.md#5-msgstoredb). | As above | HYP-001, RQ-017 |
+| 2026-12-19 | On DS-002, ALEAPP and WhatsApp-Chat-Exporter reported the same 229 messages. Without identifiers, 45 could be matched between the reports. Details in the [pilot results](tools/T4_PILOT_RESULTS.md). | As above; ALEAPP v2026.5.0, WhatsApp-Chat-Exporter 0.14.0 | RQ-005, RQ-006, RQ-017, HYP-001, HYP-003 |
+| 2026-12-19 | WhatsApp-Chat-Exporter 0.14.0 stopped on a repeated contact, changed the database copy it opened, and displayed local times without naming the zone. Details in the [pilot results](tools/T4_PILOT_RESULTS.md#5-differences-and-their-causes). | As above | HYP-003 |
 
 ### 4.2 Dataset register
 
@@ -131,7 +133,7 @@ A finding moves here only after its experiment is complete and reproduced per [R
 |---|---|---|---|---|
 | HYP-001 | Differences in WhatsApp message counts between tools are partly explained by differing inclusion of deleted, WAL-resident, system or call records. | Community discussion that motivated the project | Cross-tool comparison on DS-001 with ground truth | Open |
 | HYP-002 | WhatsApp timestamps are stored as Unix epoch milliseconds on Android and Apple absolute time (seconds since 2001-01-01 UTC) on iOS. | Commonly reported in practitioner literature; not yet checked by this project | EXP-002 | Open |
-| HYP-003 | Some tool reports display timestamps converted to a local time zone without stating it. | General observation in forensic practice | Inspect reports of pinned tool versions produced from DS-001 | Open |
+| HYP-003 | Some tool reports display timestamps converted to a local time zone without stating it. | General observation in forensic practice | Inspect reports of pinned tool versions produced from DS-001 | Open; seen in one tool on DS-002 (section 4.1) |
 | HYP-004 | The main WhatsApp message databases are commonly identified as `msgstore.db` (Android) and `ChatStorage.sqlite` (iOS), and their schemas vary across app versions. | Commonly reported in practitioner literature; not yet checked by this project | Examine authorized/synthetic datasets across app versions | Open |
 | HYP-005 | Records present only in a WAL file may be absent from reports of tools that do not process WAL content. | General SQLite forensic knowledge | Controlled experiment with uncheckpointed WAL | Open; see section 4.1 |
 | HYP-006 | Autopsy's native WhatsApp module returns no messages on databases that have only the modern `message` table. | Source code at `cb3dacd` | Run on a fabricated and a public modern database | Open |
@@ -173,14 +175,14 @@ Priorities and blockers for RQ-010 to RQ-019 are for the maintainer to set.
 | RQ-001 | Scoping review and overlap analysis done | Read RVEF, the Chae protocol and Argus; maintainer decision |
 | RQ-002 | Public images and generation methods listed; terms checked for DS-002 | Terms of the Cellebrite images; legal review of scripted activity |
 | RQ-003 | EXP-001 run on Windows and Linux | Independent reproduction |
-| RQ-004, RQ-005 | Reported encodings collected | EXP-002; pilot comparison |
-| RQ-006 | LEAPP does not export message identifiers; WAInsight and WhatsApp-Chat-Exporter do (source code) | Confirm by running the tools |
+| RQ-004, RQ-005 | Reported encodings collected; pilot times agreed to the second on one image | EXP-002; tolerances |
+| RQ-006 | Pilot: ALEAPP's message reports have no identifier, though its receipts report does; WhatsApp-Chat-Exporter exports one. WAInsight: source code only | Other tools |
 | RQ-007 | Conflicting reports collected | Scripted deletion tests |
 | RQ-008 | Open-source licences reviewed | Commercial licence agreements |
 | RQ-009 | Not studied | — |
 | RQ-010 | Frame checks and `quick_check` did not detect a foreign WAL (EXP-001, S07) | Study other detection methods |
 | RQ-012 | Candidate settings listed in [TECHNICAL_FEASIBILITY.md](feasibility/TECHNICAL_FEASIBILITY.md#34-hostile-input) | Test on the supported Python versions |
-| RQ-017 | ALEAPP counts system and call rows among messages (source code) | Pilot comparison |
+| RQ-017 | Pilot: ALEAPP and WhatsApp-Chat-Exporter both count system and call rows among messages, and list calls again separately | Other tools; edits, polls |
 | RQ-011, RQ-013 to RQ-016, RQ-018, RQ-019 | Added 2026-12-16 | Not started |
 
 ## 8. References
@@ -202,3 +204,4 @@ Citation style: TBD (APA or IEEE).
 | 2026-12-16 | v0.3.0: recorded the EXP-001 runs on Windows and Linux. No verified findings added. |
 | 2026-12-16 | v0.4.0: S07 accepted as a documented limit (DEC-A-021). |
 | 2026-12-16 | v0.5.0: added DS-002 and two preliminary observations. No verified findings added. |
+| 2026-12-19 | v0.6.0: added two pilot observations and updated RQ-004 to RQ-006, RQ-017 and HYP-003. No verified findings added. |

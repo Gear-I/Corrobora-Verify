@@ -2,9 +2,9 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.5.0 |
+| Document version | 0.6.0 |
 | Status | Draft — for review and approval |
-| Last updated | 2026-12-17 |
+| Last updated | 2026-12-19 |
 | Project phase | Phase 0: Research and Feasibility |
 
 ## Purpose
@@ -66,6 +66,7 @@ These record research carried out in Phase 0. They are drafts, contain no verifi
 | [DATASET_INVENTORY.md](../research/datasets/DATASET_INVENTORY.md) | Candidate datasets and generation methods |
 | [DS-002_INVENTORY.md](../research/datasets/DS-002_INVENTORY.md) | Structure and counts of the first WhatsApp image examined |
 | [T4_TOOL_PROPOSAL.md](../research/tools/T4_TOOL_PROPOSAL.md) | Tools and versions for the pilot comparison, approved and installed |
+| [T4_PILOT_RESULTS.md](../research/tools/T4_PILOT_RESULTS.md) | Results of the pilot comparison: the core idea worked in part |
 | [Android ARTIFACT_RESEARCH.md](../research/whatsapp/android/ARTIFACT_RESEARCH.md) | Reported WhatsApp Android structures |
 | [iOS ARTIFACT_RESEARCH.md](../research/whatsapp/ios/ARTIFACT_RESEARCH.md) | Reported WhatsApp iOS structures |
 

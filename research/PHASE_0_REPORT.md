@@ -2,9 +2,9 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.9.0 |
+| Document version | 0.10.0 |
 | Status | Draft — for review and approval |
-| Last updated | 2026-12-17 |
+| Last updated | 2026-12-19 |
 | Project phase | Phase 0: Research and Feasibility |
 | Related | [KNOWLEDGE_INDEX.md](../docs/KNOWLEDGE_INDEX.md) · [ROADMAP.md](../docs/ROADMAP.md) · [DECISIONS.md](../docs/DECISIONS.md) |
 
@@ -24,12 +24,12 @@ If either fails, the fallback is still useful: a public set of regression cases 
 | Done | Not done |
 |---|---|
 | Read literature, guidance and specifications | Systematic review |
-| Read tool documentation and source code at recorded commits | Ran any forensic tool |
+| Read tool documentation and source code at recorded commits; ran two tools on one public image ([pilot](tools/T4_PILOT_RESULTS.md)) | Ran a commercial tool, or any tool on a second image |
 | Collected reported WhatsApp structures; inventoried the WhatsApp databases of one public Android image ([DS-002](datasets/DS-002_INVENTORY.md)) | Examined an iOS WhatsApp database, or a second Android image |
 | One exploratory check on a fabricated SQLite database; EXP-001 on Windows and Linux | Any independent reproduction |
 | Reviewed open-source licences | Legal review; commercial licence agreements |
 
-There are still **no verified findings**. In validation terms this is document and code review, one experiment on fabricated data, and one unreproduced run on a public image. No forensic tool has been run.
+There are still **no verified findings**. In validation terms this is document and code review, one experiment on fabricated data, and unreproduced runs on one public image, including one pilot comparison of two tools.
 
 ## 3. Main conclusions
 
@@ -129,13 +129,13 @@ D-01 to D-14, DEC-O-001, DEC-O-004, DEC-O-005 and the revisions in section 4.
 ### T4 — Manual pilot comparison
 Run pinned versions of ALEAPP and one tool that keeps message ids on the same copy from T3. Depends on T2 and T3.
 
-*Proposed: ALEAPP v2026.5.0 and WhatsApp-Chat-Exporter 0.14.0 ([tool proposal](tools/T4_TOOL_PROPOSAL.md)), approved (DEC-A-030) and installed on 2026-12-17. Not yet run.*
+**Status:** run on 2026-12-19 with ALEAPP v2026.5.0 and WhatsApp-Chat-Exporter 0.14.0 (DEC-A-030), before the independent reproduction in T2, by the maintainer's choice. See the [pilot results](tools/T4_PILOT_RESULTS.md). **The core idea worked in part:** differences could be explained, but only 45 of 229 messages could be matched between the two reports, because ALEAPP's message reports have no identifier.
 
-- [ ] At least 100 messages compared by hand, or every message if there are fewer.
-- [ ] Every record in either report is matched, ambiguous or unmatched; totals add up.
-- [ ] Rate of ambiguous matches reported, with and without identifiers.
-- [ ] Each difference has a cause backed by a check, or is marked "unknown".
-- [ ] Result states plainly whether the project's core idea worked.
+- [x] At least 100 messages compared by hand, or every message if there are fewer. *All 230 rows, by script rather than by eye.*
+- [x] Every record in either report is matched, ambiguous or unmatched; totals add up. *For messages. Contacts could not be compared.*
+- [x] Rate of ambiguous matches reported, with and without identifiers.
+- [x] Each difference has a cause backed by a check, or is marked "unknown".
+- [x] Result states plainly whether the project's core idea worked.
 
 ### T5 — Practitioner survey
 - [ ] No more than ten questions, with no case details requested.
@@ -176,3 +176,4 @@ Running the experiment scripts in T2, installing the tools for T4 in an isolated
 | 2026-12-16 | v0.8.0: T3 completed. |
 | 2026-12-16 | v0.8.1: section 2 updated for DS-002. |
 | 2026-12-17 | v0.9.0: T4 tools chosen and installed. |
+| 2026-12-19 | v0.10.0: T4 pilot run and results recorded. |
