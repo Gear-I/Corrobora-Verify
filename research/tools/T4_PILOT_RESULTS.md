@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.1.0 |
+| Document version | 0.2.0 |
 | Status | Draft — for review and approval |
 | Last updated | 2026-12-19 |
 | Project phase | Phase 0: Research and Feasibility |
@@ -54,6 +54,8 @@ In run 2, `-w` named a file that does not exist. WCE then skips contacts. Neithe
 
 WCE folded the WAL into the database file. A comparison of 202 tables in `msgstore.db` (full-text search tables left out) found the same content as before. The file's hash and the WAL evidence were still lost. This confirms that WCE must only run on a disposable copy (DEC-A-008).
 
+**WAL warning (DEC-A-021):** the match between each WAL and its database was not established. Every database figure in this report was read with the WAL, so it carries this limit. In `msgstore.db` the WAL [changed no row of `message`](../datasets/DS-002_INVENTORY.md#1-main-results).
+
 ## 3. Totals
 
 | Source | Message rows | System entries | Other messages |
@@ -81,7 +83,19 @@ Counts are for the first source named. "Cannot be used" means there is no text t
 
 **Ambiguous rate:** 0% with identifiers. Without them, 8 of 229 messages (3%), or 8 of the 53 text messages (15%). The eight are the four repeated pairs found in the [inventory](../datasets/DS-002_INVENTORY.md#5-msgstoredb). This rate understates the problem, because 176 messages had nothing to match on.
 
-**Final status of every message, ALEAPP against WCE:**
+### 4.1 Time settings for tier 04
+
+A candidate pair has the same chat, direction, message type and whole second, with exactly one such message on each side. More than one makes it ambiguous.
+
+| Source | Field used | Conversion |
+|---|---|---|
+| ALEAPP | `Message Timestamp` | Read as UTC; already whole seconds |
+| WCE | `timestamp`, not the displayed `time` | Unix seconds with a fraction; fraction cut off, not rounded |
+| Database | `message.timestamp` | Unix milliseconds, divided by 1000 and cut off |
+
+**Tolerance: zero.** The whole seconds had to be equal, and no time zone offset was applied. This was chosen for the pilot only. The project's tolerance T2 is still undecided (RQ-005), and a wider one could change the split between candidate and ambiguous.
+
+### 4.2 Final status of every message, ALEAPP against WCE
 
 | Status | Messages | Of which system entries |
 |---|---|---|
@@ -189,3 +203,4 @@ Environment: Windows 11, Python 3.14.6, SQLite 3.50.4.
 | Date | Change |
 |---|---|
 | 2026-12-19 | Initial results. |
+| 2026-12-19 | v0.2.0: added the time settings for tier 04 and the WAL warning (DEC-A-021). |
