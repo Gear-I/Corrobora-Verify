@@ -2,9 +2,9 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.1.0 |
+| Document version | 0.2.0 |
 | Status | Draft — for review and approval |
-| Last updated | 2026-12-16 |
+| Last updated | 2026-12-29 |
 | Project phase | Phase 0: Research and Feasibility |
 | Related | [REQUIREMENTS.md](docs/REQUIREMENTS.md#31-security-requirements) · [CONTRIBUTING.md](CONTRIBUTING.md) · [DECISIONS.md](docs/DECISIONS.md) |
 
@@ -37,4 +37,4 @@ Evidence files and tool reports are untrusted input (DEC-A-022). Examples of pro
 - evidence content sent over a network or written to logs;
 - real evidence or personal data in this repository or its history.
 
-A wrong or misleading forensic result is also serious. Report it as a normal issue, using synthetic data, unless it exposes a vulnerability.
+A wrong or misleading forensic result is also serious. Report it as a normal issue, using a public test image, unless it exposes a vulnerability.

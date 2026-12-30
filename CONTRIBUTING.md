@@ -35,7 +35,7 @@ TBD: Code of conduct (proposal: adopt a widely used community code of conduct), 
 | Area | Examples |
 |---|---|
 | Research | Literature summaries, experiment protocols, reproduction of findings |
-| Datasets | Synthetic dataset scripts, ground-truth files, datasheets |
+| Datasets | Public test images by link and SHA-256, ground-truth files, datasheets |
 | Tool knowledge | Report format documentation for a tool you use |
 | Code | Core features, adapters, plugins (from Phase 1) |
 | Testing | Cross-platform runs, regression cases, edge cases |
@@ -74,7 +74,7 @@ Do not install software on shared or evidence-handling machines without the owne
 ## 6. Dataset contributions
 
 - **Public test images only** (DEC-A-031), named by link and SHA-256. No synthetic data. Never submit real case evidence, client data or data about real people.
-- Include a datasheet (see [TESTING_STRATEGY.md](docs/TESTING_STRATEGY.md#4-synthetic-forensic-corpus)) and ground truth.
+- Include a datasheet: source link, SHA-256, license or terms, devices, OS and app versions as far as documented, and limitations. Add the ground truth and where it comes from, or say that there is none.
 - State the license or terms of the image. Do not submit the image or files from it.
 - Large files: storage approach TBD; open an issue first.
 - Maintainers may decline datasets that cannot be shown to be free of personal data.
@@ -135,7 +135,7 @@ At least one maintainer review is required; forensic-logic changes need a review
 
 | Template | Use |
 |---|---|
-| Bug report | Defects, with synthetic reproduction |
+| Bug report | Defects, reproduced on a public test image if possible |
 | Research question | New `RQ` |
 | Experiment protocol | New `EXP` |
 | Validation report | Independent reproduction results (findings only, no data) |
