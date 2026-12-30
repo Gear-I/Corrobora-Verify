@@ -2,9 +2,9 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.3.0 |
+| Document version | 0.4.0 |
 | Status | Draft — for review and approval |
-| Last updated | 2026-12-16 |
+| Last updated | 2026-12-29 |
 | Project phase | Phase 0: Research and Feasibility |
 | Related | [FORENSIC_PRINCIPLES.md](docs/FORENSIC_PRINCIPLES.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [DECISIONS.md](docs/DECISIONS.md) · [KNOWLEDGE_INDEX.md](docs/KNOWLEDGE_INDEX.md) |
 
@@ -71,7 +71,7 @@ Follow [TESTING_STRATEGY.md](docs/TESTING_STRATEGY.md).
 - For changes to documents or research: follow the checklist in [CONTRIBUTING.md](CONTRIBUTING.md#8-pull-request-requirements).
 - Every new validation rule: positive and negative unit tests.
 - Never change a golden report to make a test pass without explaining why the new output is correct.
-- Test data: synthetic only, labelled as fabricated where applicable.
+- Test data: public test images only, no synthetic data (DEC-A-031). Name the image by link and SHA-256, and never commit it or its contents.
 
 ## 6. Documentation requirements
 

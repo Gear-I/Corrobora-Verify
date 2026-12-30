@@ -2,9 +2,9 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.4.0 |
+| Document version | 0.5.0 |
 | Status | Draft — all requirements **Proposed** unless marked **Mandated** or **Approved** |
-| Last updated | 2026-12-16 |
+| Last updated | 2026-12-29 |
 | Project phase | Phase 0: Research and Feasibility |
 | Related | [PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.md) · [FORENSIC_PRINCIPLES.md](FORENSIC_PRINCIPLES.md) · [ARCHITECTURE.md](ARCHITECTURE.md) · [VALIDATION_RULES.md](VALIDATION_RULES.md) · [DECISIONS.md](DECISIONS.md) |
 
@@ -139,7 +139,7 @@ These implement the rules in [FORENSIC_PRINCIPLES.md](FORENSIC_PRINCIPLES.md). A
 | FIR-010 | Missing evidence is not treated as automatic proof of inaccuracy. |
 | FIR-011 | Ambiguous matches are flagged for manual review. |
 | FIR-012 | Verified findings and hypotheses are labelled distinctly in all outputs. |
-| FIR-013 | Only authorized or synthetic datasets are used in development and testing. |
+| FIR-013 | *(DEC-A-031)* Only public test images are used in development and testing. No synthetic data and no case data. |
 | FIR-014 | *(DEC-A-008)* Any SQLite access that could change a file, including a WAL checkpoint or journal rollback, happens only on a disposable analysis copy, and the change is logged. |
 
 ## 5. Minimum viable product requirements

@@ -2,9 +2,9 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.3.0 |
+| Document version | 0.4.0 |
 | Status | Draft — principles derived from project instructions are **Mandated (PI)**; elaborations are **Proposed** unless a decision is cited |
-| Last updated | 2026-12-16 |
+| Last updated | 2026-12-29 |
 | Project phase | Phase 0: Research and Feasibility |
 | Related | [REQUIREMENTS.md](REQUIREMENTS.md#4-forensic-integrity-requirements) · [VALIDATION_RULES.md](VALIDATION_RULES.md) · [RESEARCH_METHODOLOGY.md](RESEARCH_METHODOLOGY.md) · [CONTRIBUTING.md](../CONTRIBUTING.md) |
 
@@ -110,7 +110,7 @@ The framework never declares a "winning" tool and never hides the minority resul
 
 ## 7. Research ethics
 
-- Use only **authorized** data (with documented permission) or **synthetic** data generated for research.
+- Use only **public test images** for development and testing, not synthetic data (DEC-A-031).
 - Never upload, commit or share confidential evidence or real client data.
 - Synthetic datasets must not contain personal data of real people. Use reserved or clearly fictional identifiers. Real phone numbers are allowed only if the project controls them and the datasheet records them, and they are released only after a decision on replacing identifiers (DEC-A-016). *(Identifier conventions are in [TESTING_STRATEGY.md](TESTING_STRATEGY.md#4-synthetic-forensic-corpus).)*
 - Research findings are reported honestly, including negative and inconclusive results.
