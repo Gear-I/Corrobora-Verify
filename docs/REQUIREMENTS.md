@@ -2,9 +2,9 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.4.0 |
+| Document version | 0.5.0 |
 | Status | Draft — all requirements **Proposed** unless marked **Mandated** or **Approved** |
-| Last updated | 2026-12-16 |
+| Last updated | 2026-12-29 |
 | Project phase | Phase 0: Research and Feasibility |
 | Related | [PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.md) · [FORENSIC_PRINCIPLES.md](FORENSIC_PRINCIPLES.md) · [ARCHITECTURE.md](ARCHITECTURE.md) · [VALIDATION_RULES.md](VALIDATION_RULES.md) · [DECISIONS.md](DECISIONS.md) |
 
@@ -139,7 +139,7 @@ These implement the rules in [FORENSIC_PRINCIPLES.md](FORENSIC_PRINCIPLES.md). A
 | FIR-010 | Missing evidence is not treated as automatic proof of inaccuracy. |
 | FIR-011 | Ambiguous matches are flagged for manual review. |
 | FIR-012 | Verified findings and hypotheses are labelled distinctly in all outputs. |
-| FIR-013 | Only authorized or synthetic datasets are used in development and testing. |
+| FIR-013 | *(DEC-A-031)* Only public test images are used in development and testing. No synthetic data and no case data. |
 | FIR-014 | *(DEC-A-008)* Any SQLite access that could change a file, including a WAL checkpoint or journal rollback, happens only on a disposable analysis copy, and the change is logged. |
 
 ## 5. Minimum viable product requirements
@@ -151,10 +151,10 @@ The MVP targets milestone **M3** in [ROADMAP.md](ROADMAP.md). MVP-03, MVP-04 and
 | MVP-01 | CLI commands to create a case, ingest evidence, import reports, run validation and export reports. |
 | MVP-02 | Evidence ingestion with hashing, working copies and verification (FR-001 to FR-007). Accepts only files and folders that are already extracted; ZIP, TAR and backup containers follow in Phase 4 (DEC-A-017). |
 | MVP-03 | One WhatsApp **Android** plugin for at least one verified schema variant, assigning only the Active and Unknown states (DEC-A-011, DEC-A-013). |
-| MVP-04 | One named-tool adapter (ALEAPP) validated against a synthetic dataset, plus a generic CSV/JSON adapter tested for mapping correctness (DEC-A-011). |
+| MVP-04 | *(To be revised, DEC-A-031: no synthetic dataset.)* One named-tool adapter (ALEAPP) validated against a synthetic dataset, plus a generic CSV/JSON adapter tested for mapping correctness (DEC-A-011). |
 | MVP-05 | Deterministic matching and the five classifications for message records. |
 | MVP-06 | JSON and CSV reports with full provenance. |
-| MVP-07 | A synthetic dataset with documented ground truth, used in CI. |
+| MVP-07 | *(To be revised, DEC-A-031: no synthetic dataset.)* A synthetic dataset with documented ground truth, used in CI. |
 | MVP-08 | Documentation for installation, usage, and the validated scope and limitations. |
 
 ## 6. Acceptance criteria

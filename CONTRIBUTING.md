@@ -2,9 +2,9 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.3.0 |
+| Document version | 0.4.0 |
 | Status | Draft — **Proposed** contribution process |
-| Last updated | 2026-12-16 |
+| Last updated | 2026-12-29 |
 | Project phase | Phase 0: Research and Feasibility |
 | Related | [FORENSIC_PRINCIPLES.md](docs/FORENSIC_PRINCIPLES.md) · [TESTING_STRATEGY.md](docs/TESTING_STRATEGY.md) · [RESEARCH_METHODOLOGY.md](docs/RESEARCH_METHODOLOGY.md) · [ARCHITECTURE.md](docs/ARCHITECTURE.md) · [DECISIONS.md](docs/DECISIONS.md) |
 
@@ -35,7 +35,7 @@ TBD: Code of conduct (proposal: adopt a widely used community code of conduct), 
 | Area | Examples |
 |---|---|
 | Research | Literature summaries, experiment protocols, reproduction of findings |
-| Datasets | Synthetic dataset scripts, ground-truth files, datasheets |
+| Datasets | Public test images by link and SHA-256, ground-truth files, datasheets |
 | Tool knowledge | Report format documentation for a tool you use |
 | Code | Core features, adapters, plugins (from Phase 1) |
 | Testing | Cross-platform runs, regression cases, edge cases |
@@ -73,9 +73,9 @@ Do not install software on shared or evidence-handling machines without the owne
 
 ## 6. Dataset contributions
 
-- **Synthetic or explicitly authorized data only.** Never submit real case evidence, client data or data about real people without documented consent.
-- Include a datasheet (see [TESTING_STRATEGY.md](docs/TESTING_STRATEGY.md#4-synthetic-forensic-corpus)) and ground truth.
-- Confirm you have the right to license the dataset under the project's license.
+- **Public test images only** (DEC-A-031), named by link and SHA-256. No synthetic data. Never submit real case evidence, client data or data about real people.
+- Include a datasheet: source link, SHA-256, license or terms, devices, OS and app versions as far as documented, and limitations. Add the ground truth and where it comes from, or say that there is none.
+- State the license or terms of the image. Do not submit the image or files from it.
 - Large files: storage approach TBD; open an issue first.
 - Maintainers may decline datasets that cannot be shown to be free of personal data.
 
@@ -126,7 +126,7 @@ At least one maintainer review is required; forensic-logic changes need a review
 ## 10. Responsible handling of forensic data
 
 - Never upload confidential evidence to the repository, issues, discussions, CI logs or third-party services (including AI assistants).
-- When reporting a bug found in casework, reproduce it with synthetic data first; share only the synthetic reproduction.
+- When reporting a bug found in casework, reproduce it with a public test image and name the image. If that is not possible, describe the bug without sharing data.
 - Strip or replace identifiers in logs and screenshots.
 - Report suspected data leaks to maintainers privately, as described in [SECURITY.md](SECURITY.md).
 - Follow your jurisdiction's laws and your organisation's policies on evidence handling.
@@ -135,7 +135,7 @@ At least one maintainer review is required; forensic-logic changes need a review
 
 | Template | Use |
 |---|---|
-| Bug report | Defects, with synthetic reproduction |
+| Bug report | Defects, reproduced on a public test image if possible |
 | Research question | New `RQ` |
 | Experiment protocol | New `EXP` |
 | Validation report | Independent reproduction results (findings only, no data) |

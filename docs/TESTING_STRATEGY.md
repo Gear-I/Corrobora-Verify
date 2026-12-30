@@ -2,9 +2,9 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.4.0 |
+| Document version | 0.5.0 |
 | Status | Draft — **Proposed** |
-| Last updated | 2026-12-16 |
+| Last updated | 2026-12-29 |
 | Project phase | Phase 0: Research and Feasibility |
 | Related | [REQUIREMENTS.md](REQUIREMENTS.md#6-acceptance-criteria) · [VALIDATION_RULES.md](VALIDATION_RULES.md) · [RESEARCH_METHODOLOGY.md](RESEARCH_METHODOLOGY.md) · [CONTRIBUTING.md](../CONTRIBUTING.md) |
 
@@ -42,8 +42,9 @@
 ## 3. Test data rules
 
 - **No real evidence or client data, ever** (FIR-013).
-- Fixture databases for unit tests may be fabricated, and are labelled as fabricated in file names and metadata.
-- Fabricated fixtures must not be used to claim support for a real application schema.
+- **New tests use public test images only, no synthetic or fabricated data** (DEC-A-031). Name the image by link and SHA-256, and check the hash before use.
+- The image, files from it and output that shows its contents are never committed. A test whose image is missing, as in CI, is reported as skipped.
+- Parts of this document written before DEC-A-031 still plan synthetic data: sections 2.2, 2.3, 4, 5 and 7.1. They are under revision and must not be followed for new test data.
 
 ## 4. Synthetic forensic corpus
 

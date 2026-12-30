@@ -2,9 +2,9 @@
 
 | Field | Value |
 |---|---|
-| Document version | 0.5.0 |
+| Document version | 0.6.0 |
 | Status | Active — living document |
-| Last updated | 2026-12-17 |
+| Last updated | 2026-12-29 |
 | Project phase | Phase 0: Research and Feasibility |
 | Related | [ARCHITECTURE.md](ARCHITECTURE.md) · [REQUIREMENTS.md](REQUIREMENTS.md) · [ROADMAP.md](ROADMAP.md) · [CLAUDE.md](../CLAUDE.md) |
 
@@ -220,6 +220,13 @@ Until the numbering question in AUD-010 is settled, newly approved decisions tak
 - Consequences: Covers the pilot only. It does not add either tool to [SUPPORTED_TOOLS.md](SUPPORTED_TOOLS.md) or mark anything validated. Whether to block the network during runs is not decided.
 - Related: DEC-A-013, DEC-A-027, T4
 
+### DEC-A-031 — Public test images instead of synthetic data
+- Status: Approved (maintainer) · Date: 2026-12-29
+- Decision: New tests and test runs use public test images only, no synthetic data. The image is named by link and SHA-256, its hash is checked before use, and neither the image nor its contents are committed.
+- Rationale: Tests on data from real systems.
+- Consequences: FIR-013 is changed. The synthetic corpus in [TESTING_STRATEGY.md](TESTING_STRATEGY.md#4-synthetic-forensic-corpus), MVP-04 and MVP-07, and the synthetic part of [RESEARCH_METHODOLOGY.md](RESEARCH_METHODOLOGY.md#4-synthetic-dataset-generation) have to be revised. Public images rarely have documented answers for every message, so missed records can be measured only where such answers exist. Rare and hostile cases can be tested only if an image contains them. Earlier results stay as they are.
+- Related: FIR-013, DEC-A-011, DEC-A-016
+
 ## 4. Proposed decisions
 
 ### DEC-P-001 — Plugin and adapter protocols as defined in ARCHITECTURE.md
@@ -291,3 +298,4 @@ Audit decision still awaiting the maintainer: the governance part of D-10 (DEC-O
 | 2026-12-16 | v0.3.0: added DEC-A-021 on the S07 limit. |
 | 2026-12-16 | v0.4.0: added DEC-A-022 to DEC-A-029 after maintainer approval (audit D-07, D-13, D-14; DEC-O-004; the remaining proposals in the Phase 0 report). Governance left open. |
 | 2026-12-17 | v0.5.0: added DEC-A-030, the T4 pilot tools. |
+| 2026-12-29 | v0.6.0: added DEC-A-031, public test images instead of synthetic data. Affected rules updated, the corpus sections still to be revised. |
